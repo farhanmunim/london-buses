@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T11:57:23Z",
+  "generated_at_utc": "2026-11-29T12:07:19Z",
   "route_count": 676,
   "routes": {
     "1": {
@@ -306,15 +306,15 @@
       "service_types": [
         "Regular"
       ],
+      "outbound": {
+        "destination": "Holloway, Nag's Head",
+        "qualifier": "Caledonian Road",
+        "full": "Holloway, Nag's Head, Caledonian Road"
+      },
       "inbound": {
         "destination": "Lewisham, Shopping Centre",
         "qualifier": "Molesworth Street",
         "full": "Lewisham, Shopping Centre, Molesworth Street"
-      },
-      "outbound": {
-        "destination": "Caledonian Road",
-        "qualifier": "",
-        "full": "Caledonian Road"
       }
     },
     "22": {
@@ -556,16 +556,18 @@
       }
     },
     "38": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "Holborn",
-        "qualifier": "",
+        "qualifier": "High Holborn",
         "full": "Holborn"
       },
       "inbound": {
-        "destination": "Clapton",
-        "qualifier": "",
-        "full": "Clapton"
+        "destination": "Clapton Pond",
+        "qualifier": "Lea Bridge Roundabout",
+        "full": "Clapton Pond, Lea Bridge Roundabout"
       }
     },
     "39": {
@@ -1019,55 +1021,63 @@
       }
     },
     "70": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "South Kensington",
-        "qualifier": "",
-        "full": "South Kensington"
+        "qualifier": "Queensberry Place",
+        "full": "South Kensington, Queensberry Place"
       },
       "inbound": {
-        "destination": "Chiswick Business Park",
+        "destination": "Chiswick, Business Park",
         "qualifier": "",
-        "full": "Chiswick Business Park"
+        "full": "Chiswick, Business Park"
       }
     },
     "71": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "Kingston",
-        "qualifier": "",
-        "full": "Kingston"
+        "qualifier": "Cromwell Road Bus Station",
+        "full": "Kingston, Cromwell Road Bus Station"
       },
       "inbound": {
-        "destination": "Chessington World of Adventures",
-        "qualifier": "",
-        "full": "Chessington World of Adventures"
+        "destination": "Chessington",
+        "qualifier": "Chessington World of Adventures",
+        "full": "Chessington"
       }
     },
     "72": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "East Acton",
-        "qualifier": "",
-        "full": "East Acton"
+        "destination": "Hammersmith Bridge, North Side",
+        "qualifier": "Hammersmith Bridge Road",
+        "full": "Hammersmith Bridge, North Side, Hammersmith Bridge Road"
       },
       "inbound": {
-        "destination": "Alton Estate",
-        "qualifier": "",
-        "full": "Alton Estate"
+        "destination": "East Acton",
+        "qualifier": "Brunel Road",
+        "full": "East Acton, Brunel Road"
       }
     },
     "73": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Oxford Circus",
-        "qualifier": "",
-        "full": "Oxford Circus"
+        "destination": "Stoke Newington",
+        "qualifier": "Stoke Newington Common",
+        "full": "Stoke Newington"
       },
       "inbound": {
-        "destination": "Stoke Newington",
-        "qualifier": "",
-        "full": "Stoke Newington"
+        "destination": "Oxford Circus",
+        "qualifier": "Oxford Circus Station / Great Titchfiel",
+        "full": "Oxford Circus"
       }
     },
     "74": {
@@ -3230,16 +3240,18 @@
       }
     },
     "223": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Wembley",
-        "qualifier": "",
-        "full": "Wembley"
+        "destination": "Wembley Central",
+        "qualifier": "Wembley Central Station",
+        "full": "Wembley Central"
       },
       "inbound": {
-        "destination": "Harrow View",
-        "qualifier": "",
-        "full": "Harrow View"
+        "destination": "Harrow",
+        "qualifier": "Harrow View West",
+        "full": "Harrow"
       }
     },
     "224": {
@@ -5283,81 +5295,93 @@
       }
     },
     "377": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Ponders End",
-        "qualifier": "",
-        "full": "Ponders End"
+        "destination": "Oakwood",
+        "qualifier": "Oakwood Station",
+        "full": "Oakwood"
       },
       "inbound": {
-        "destination": "Oakwood",
-        "qualifier": "",
-        "full": "Oakwood"
+        "destination": "Ponders End, Bus Garage",
+        "qualifier": "Glyn Road",
+        "full": "Ponders End, Bus Garage, Glyn Road"
       }
     },
     "378": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "Putney Bridge",
-        "qualifier": "",
+        "qualifier": "Putney Bridge Station",
         "full": "Putney Bridge"
       },
       "inbound": {
         "destination": "Mortlake",
-        "qualifier": "",
+        "qualifier": "Mortlake Bus Station",
         "full": "Mortlake"
       }
     },
     "379": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Chingford",
-        "qualifier": "",
-        "full": "Chingford"
+        "destination": "Yardley Lane",
+        "qualifier": "Yardley Lane Estate",
+        "full": "Yardley Lane"
       },
       "inbound": {
-        "destination": "Yardley Lane Estate",
+        "destination": "Chingford Station",
         "qualifier": "",
-        "full": "Yardley Lane Estate"
+        "full": "Chingford Station"
       }
     },
     "380": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Lewisham",
-        "qualifier": "",
-        "full": "Lewisham"
+        "destination": "Lewisham, Shopping Centre",
+        "qualifier": "Molesworth Street",
+        "full": "Lewisham, Shopping Centre, Molesworth Street"
       },
       "inbound": {
         "destination": "Belmarsh",
-        "qualifier": "",
+        "qualifier": "Belmarsh Prison / Woolwich Crown Court",
         "full": "Belmarsh"
       }
     },
     "381": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Waterloo County Hall",
-        "qualifier": "",
-        "full": "Waterloo County Hall"
+        "destination": "Waterloo",
+        "qualifier": "County Hall",
+        "full": "Waterloo, County Hall"
       },
       "inbound": {
         "destination": "Peckham",
-        "qualifier": "",
+        "qualifier": "Peckham Bus Station",
         "full": "Peckham"
       }
     },
     "382": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Southgate",
-        "qualifier": "",
-        "full": "Southgate"
+        "destination": "Mill Hill East, Millbrook Park",
+        "qualifier": "Millbrook Park",
+        "full": "Mill Hill East, Millbrook Park"
       },
       "inbound": {
-        "destination": "Millbrook Park",
-        "qualifier": "",
-        "full": "Millbrook Park"
+        "destination": "Southgate",
+        "qualifier": "Southgate Station",
+        "full": "Southgate"
       }
     },
     "383": {
