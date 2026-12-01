@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T13:54:38Z",
+  "generated_at_utc": "2026-12-01T21:19:59Z",
   "route_count": 677,
   "routes": {
     "1": {
@@ -3853,8 +3853,8 @@
       },
       "inbound": {
         "destination": "Holloway, Nags Head",
-        "qualifier": "",
-        "full": "Holloway, Nags Head"
+        "qualifier": "Highbury Barn",
+        "full": "Holloway, Nags Head, Highbury Barn"
       }
     },
     "264": {
@@ -6253,8 +6253,8 @@
       },
       "inbound": {
         "destination": "North Woolwich",
-        "qualifier": "North Woolwich Ferry",
-        "full": "North Woolwich"
+        "qualifier": "Woolwich Ferry Pier",
+        "full": "North Woolwich, Woolwich Ferry Pier"
       }
     },
     "474": {
@@ -8913,7 +8913,7 @@
       ],
       "outbound": {
         "destination": "Victoria",
-        "qualifier": "Victoria Station",
+        "qualifier": "Victoria Bus Station",
         "full": "Victoria"
       },
       "inbound": {
@@ -9678,8 +9678,8 @@
       ],
       "outbound": {
         "destination": "North Woolwich",
-        "qualifier": "North Woolwich Ferry",
-        "full": "North Woolwich"
+        "qualifier": "Woolwich Ferry Pier",
+        "full": "North Woolwich, Woolwich Ferry Pier"
       },
       "inbound": {
         "destination": "Walthamstow Central",
