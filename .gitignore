@@ -29,7 +29,8 @@ desktop.ini
 *.log
 
 # ── Agent / assistant artefacts (not part of the shipped app) ──────────────
-.claude/
+.claude/*
+!.claude/skills/
 screenshots/
 reference/
 # Internal AI/dev framework docs — kept local only, never in the repo.
