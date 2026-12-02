@@ -265,7 +265,7 @@ export async function renderNetworkMap(){
     if(bar){ bar.hidden = st.pills.length < 2; if(cmpT) cmpT.innerHTML = `<b>${nOf(st.pills.length, 'route')}</b> selected`; }
     if(cmp){ cmp.hidden = st.pills.length < 2; cmp.href = '#/side-by-side/' + st.pills.map(encodeURIComponent).join(',') + '?from=map'; cmp.title = 'The selected routes, side by side'; }
     const hint = document.getElementById('nmHint'); if(hint){ hint.hidden = st.pills.length !== 1; hint.textContent = 'Add another route to see them side by side.'; }
-    const empty = document.getElementById('nmEmpty'); if(empty) empty.hidden = !!(st.pills.length || narrowed || st.pinOn || st.panelOpen);
+    syncEmpty();
     const rb = document.getElementById('nmTabRoutesN'); if(rb){ rb.hidden = !st.pills.length; rb.textContent = st.pills.length; }
     syncStatus(vis);
     syncTermini();
@@ -315,6 +315,8 @@ export async function renderNetworkMap(){
     else if(n >= 2){ act.hidden = false; act.textContent = 'Side by side ›'; act.href = '#/side-by-side/' + st.pills.map(encodeURIComponent).join(',') + '?from=map'; act.dataset.tab = ''; }
     else { act.hidden = true; }
   }
+  /* The hint under Filters shows only when the Routes tab has nothing else to show. */
+  function syncEmpty(){ const el = document.getElementById('nmEmpty'); if(el) el.hidden = !!(st.pills.length || filteredNow() || st.pinOn || st.panelOpen); }
   /* ── tabs ── */
   function setTab(name){
     st.tab = name;
@@ -352,7 +354,7 @@ export async function renderNetworkMap(){
     const badge = document.getElementById('nmFBadge');
     if(badge){ badge.hidden = !n; badge.textContent = n; }
     document.getElementById('nmFilters')?.classList.toggle('on', st.panelOpen || n > 0);
-    const emp = document.getElementById('nmEmpty'); if(emp && st.panelOpen) emp.hidden = true;
+    syncEmpty();
   }
 
   /* ── selected-route cards: one route gets the full card, several get compact cards in their line colour ── */
@@ -709,7 +711,7 @@ export async function renderNetworkMap(){
     const b = document.querySelector('#nmLayers [data-lyr="pin"]');
     if(b){ b.classList.toggle('on', st.pinOn); b.setAttribute('aria-pressed', String(st.pinOn)); }
     pinBox.hidden = !st.pinOn;
-    const emp = document.getElementById('nmEmpty'); if(emp && st.pinOn) emp.hidden = true;
+    syncEmpty();
     document.getElementById('netmap').classList.toggle('pin-arm', st.pinOn && !st.pin);
     document.getElementById('nmPinClear').hidden = !st.pin;
     document.getElementById('nmPinRv').textContent = fmtKm(st.pinR);
