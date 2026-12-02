@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-25T13:15:15Z",
+  "generated_at_utc": "2026-12-01T21:27:43Z",
   "route_count": 677,
   "routes": {
     "1": [
@@ -32,10 +32,6 @@
         "towards": "Camden Town"
       },
       {
-        "id": "490000043ZZ",
-        "towards": "Euston"
-      },
-      {
         "id": "490004963CE",
         "towards": "Euston Or Warren Street"
       },
@@ -64,16 +60,16 @@
         "towards": "Euston Or Kings Cross"
       },
       {
-        "id": "490000152G",
-        "towards": "Euston"
+        "id": "490016573S",
+        "towards": "Angel Or Holborn"
       },
       {
-        "id": "490003174S",
-        "towards": "Euston Or Aldwych"
+        "id": "490001276S",
+        "towards": "Farringdon, Holborn Circus Or Angel"
       },
       {
-        "id": "490000077B",
-        "towards": "Aldwych"
+        "id": "490009498W",
+        "towards": "Tottenham Court Road, Russell Square Or Baker St"
       },
       {
         "id": "490012867M",
@@ -28108,6 +28104,14 @@
         "towards": "Baker Street Or Great Portland Street"
       },
       {
+        "id": "490007244N",
+        "towards": "Baker Street"
+      },
+      {
+        "id": "490011514W",
+        "towards": "Baker Street"
+      },
+      {
         "id": "490010846S",
         "towards": "Great Portland Street"
       },
@@ -30146,6 +30150,10 @@
       },
       {
         "id": "490010827S",
+        "towards": "South Wimbledon"
+      },
+      {
+        "id": "490014745E",
         "towards": "South Wimbledon"
       },
       {
@@ -84250,6 +84258,10 @@
         "towards": "Euston"
       },
       {
+        "id": "490000152A",
+        "towards": "Chalk Farm, Holloway Or Kentish Town"
+      },
+      {
         "id": "490004714J",
         "towards": "Hampstead Heath Or Finsbury Park"
       },
@@ -87252,8 +87264,44 @@
     ],
     "263": [
       {
-        "id": "490008296B",
-        "towards": "Archway, Highbury Corner Or Hornsey Rise"
+        "id": "490008616S",
+        "towards": "Newington Green Or Highbury Corner"
+      },
+      {
+        "id": "490003053S",
+        "towards": "Newington Green Or Highbury Corner"
+      },
+      {
+        "id": "490008146W",
+        "towards": "Angel Islington Or Nags Head Holloway"
+      },
+      {
+        "id": "490008143D",
+        "towards": "Angel Islington Or Holloway Nags Head"
+      },
+      {
+        "id": "490000108A",
+        "towards": "Holloway Nags Head"
+      },
+      {
+        "id": "490012451N",
+        "towards": "Holloway Nags Head"
+      },
+      {
+        "id": "490009224Y",
+        "towards": "Holloway Nags Head"
+      },
+      {
+        "id": "490000114U",
+        "towards": "Finsbury Park, Archway Or Kentish Town"
+      },
+      {
+        "id": "490004720T",
+        "towards": "Finsbury Park, Archway Or Kentish Town"
+      },
+      {
+        "id": "490008296L",
+        "towards": "Highgate Village, Archway Or Finsbury Park"
       },
       {
         "id": "490013836F",
@@ -87658,6 +87706,37 @@
       {
         "id": "490008296M",
         "towards": "Kings Cross Or Highbury Corner"
+      },
+      {
+        "id": "490013694S",
+        "towards": "Barnsbury Or Highbury Corner"
+      },
+      {
+        "id": "490000114Y",
+        "towards": "Barnsbury Or Highbury Corner"
+      },
+      {
+        "id": "490012451S",
+        "towards": "Angel Islington, Hoxton Or Highbury Grove"
+      },
+      {
+        "id": "490000108B",
+        "towards": "Angel Islington, Hoxton Or Highbury Grove"
+      },
+      {
+        "id": "490008143C",
+        "towards": "Stoke Newington, Dalston Or Finsbury Park"
+      },
+      {
+        "id": "490015544N",
+        "towards": "Finsbury Park"
+      },
+      {
+        "id": "490003053N",
+        "towards": "Finsbury Park"
+      },
+      {
+        "id": "490000333Z"
       }
     ],
     "264": [
@@ -131898,8 +131977,16 @@
         "towards": "Baker Street, Great Portland Street Or Marble Arch"
       },
       {
+        "id": "490005537RA",
+        "towards": "Baker Street Or Great Portland Street"
+      },
+      {
         "id": "490005537RB",
         "towards": "Great Portland St Or Marble Arch"
+      },
+      {
+        "id": "490000173RC",
+        "towards": "Baker Street Or Great Portand Street"
       },
       {
         "id": "490000173RD",
@@ -131958,8 +132045,16 @@
         "towards": "Trafalgar Square Or Green Park"
       },
       {
+        "id": "490000173RG",
+        "towards": "Trafalgar Square Or Green Park"
+      },
+      {
         "id": "490004810RJ",
         "towards": "Parliament Square"
+      },
+      {
+        "id": "490004810RK",
+        "towards": "Aldwych"
       },
       {
         "id": "490000179F",
@@ -135725,8 +135820,8 @@
     ],
     "473": [
       {
-        "id": "490010437NA",
-        "towards": "Canning Town Or Plaistow"
+        "id": "490002486WP",
+        "towards": "Beckton"
       },
       {
         "id": "490003567R",
@@ -135943,11 +136038,7 @@
         "towards": "Beckton"
       },
       {
-        "id": "490011633NE",
-        "towards": "North Woolwich"
-      },
-      {
-        "id": "490010437NZ"
+        "id": "490002486WFP"
       }
     ],
     "474": [
@@ -136031,7 +136122,7 @@
         "towards": "Beckton"
       },
       {
-        "id": "490010437NB",
+        "id": "490002486WP",
         "towards": "Beckton"
       },
       {
@@ -136273,10 +136364,6 @@
       {
         "id": "490010438ND",
         "towards": "Canning Town"
-      },
-      {
-        "id": "490010437NA",
-        "towards": "Canning Town Or Plaistow"
       },
       {
         "id": "490003567R",
@@ -159342,6 +159429,17 @@
       },
       {
         "id": "490003981E"
+      },
+      {
+        "id": "490000876Z"
+      },
+      {
+        "id": "490009613A",
+        "towards": "Bexleyheath Or Sidcup"
+      },
+      {
+        "id": "490010599Z",
+        "towards": "Bexleyheath Or Sidcup"
       },
       {
         "id": "490005386S",
@@ -192905,6 +193003,10 @@
         "towards": "Oxford Circus Or Piccadilly Circus"
       },
       {
+        "id": "490000235GX",
+        "towards": "Piccadilly Circus Or Trafalgar Square"
+      },
+      {
         "id": "490004695D",
         "towards": "Piccadilly Circus, Parliament Sq. Or Waterloo"
       },
@@ -192945,12 +193047,11 @@
         "towards": "Victoria Bus Station"
       },
       {
-        "id": "490002139ZZ",
-        "towards": "Vauxhall"
+        "id": "490014050D"
       },
       {
-        "id": "490000248ZZ",
-        "towards": "Marble Arch Or Knightsbridge"
+        "id": "490002139ZZ",
+        "towards": "Vauxhall"
       },
       {
         "id": "490007544Q",
@@ -193182,6 +193283,10 @@
       },
       {
         "id": "490014164N"
+      },
+      {
+        "id": "490000248ZZ",
+        "towards": "Marble Arch Or Knightsbridge"
       }
     ],
     "N381": [
@@ -211576,6 +211681,9 @@
         "id": "490019546HR"
       },
       {
+        "id": "490012275N"
+      },
+      {
         "id": "490006066N"
       },
       {
@@ -212816,10 +212924,10 @@
         "towards": "Canning Town"
       },
       {
-        "id": "490010437NZ"
+        "id": "490002486WFP"
       },
       {
-        "id": "490010437NB",
+        "id": "490002486WP",
         "towards": "Beckton"
       },
       {
@@ -217061,24 +217169,24 @@
         "towards": "Walthamstow Central Station"
       },
       {
-        "id": "490006932S",
-        "towards": "Walthamstow Central"
+        "id": "490014169E",
+        "towards": "Gants Hill"
       },
       {
-        "id": "490005282S",
-        "towards": "Walthamstow Central"
+        "id": "490009233E",
+        "towards": "Gants Hill"
       },
       {
-        "id": "490014168W",
-        "towards": "Walthamstow Central"
+        "id": "490014163E",
+        "towards": "Gants Hill"
       },
       {
-        "id": "490011979N",
-        "towards": "Bakers Arms Or Highams Park"
+        "id": "490004518S",
+        "towards": "Bakers Arms"
       },
       {
-        "id": "490011979E",
-        "towards": "Bakers Arms Or Highams Park"
+        "id": "490014165J",
+        "towards": "Bakers Arms"
       },
       {
         "id": "490000249B",
@@ -217377,20 +217485,32 @@
         "towards": "Coppermill Lane & Higham Hill Road"
       },
       {
-        "id": "490011979M",
-        "towards": "Blackhorse Road, Leyton Or Higham Hill"
+        "id": "490014165G",
+        "towards": "Chingford Mount, Highams Park Or Edmonton"
       },
       {
-        "id": "490014168V",
-        "towards": "Higham Hill"
+        "id": "490008553N",
+        "towards": "Chingford Mount, Edmonton Or Highams Park"
       },
       {
-        "id": "490005282N",
-        "towards": "Higham Hill"
+        "id": "490014163N",
+        "towards": "Chingford Mount, Edmonton Or Highams Park"
       },
       {
-        "id": "490006932N",
-        "towards": "Higham Hill"
+        "id": "490014163W2",
+        "towards": "Tottenham Hale"
+      },
+      {
+        "id": "490009233W",
+        "towards": "Tottenham Hale"
+      },
+      {
+        "id": "490014169W",
+        "towards": "Tottenham Hale"
+      },
+      {
+        "id": "490008133W",
+        "towards": "Blackhorse Road"
       },
       {
         "id": "490011523N",
