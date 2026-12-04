@@ -58,6 +58,8 @@ const text = (page, sel = '#main') => page.locator(sel).first().innerText().then
   F('routes with no changeover show no notice', await page.locator('.changenote').count() === 0);
   await ctx.close();
   ({ ctx, page } = await open('#/tender'));
+  // the table pages 20 awards at a time, newest first, so search for the operator instead of relying on page one
+  await page.fill('#tq', 'Go Bus'); await page.waitForTimeout(500);
   F('the tender table flags the new operator once', await page.locator('#tBody .newpill').count() >= 3 && await page.locator('#tBody tr:has(.newpill)').evaluateAll(rs => rs.every(r => /Go Bus/.test(r.textContent))));
   await ctx.close();
   ({ ctx, page } = await open('v2#op=Go-Ahead%20London'));
