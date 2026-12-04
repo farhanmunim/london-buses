@@ -17,6 +17,7 @@
  *  10.  fetch-tender-programme.js    — TfL annual programme PDFs → data/source/tender-programme.json
  *  11.  fetch-line-status.js         — TfL status → data/api/line-status.json + route-diversions.json
  *  (CPI is not part of this run: refresh-cpi.yml fetches it from 07:00 London time on ONS release day)
+ *  11b. fetch-stations.js            — TfL StopPoint → data/api/stations.json (rail stations for the map layer)
  *  12b. fetch-scheduled-mileage.js   — timetable-derived scheduled km per route
  *  12c. fetch-route-performance.js   — TfL QSI PDFs → operated mileage and reliability per period
  *  13.  build-classifications.js     — data/route_classifications.json (master per-route record)
@@ -54,6 +55,7 @@ const STEPS = [
   // CPI + CPA rates moved to refresh-cpi.yml: ONS publishes at 07:00 UK, long after this 03:17 UTC run, so it is checked from 07:00 London time on release day.
   // 12b/12c were built after the numbering settled; both are cached
   // (per-PDF Last-Modified / cheap timetable reads) so nightly is fine.
+  { label: 'Step 11b/17 — Rail stations (TfL StopPoint)',            script: 'fetch-stations.js' },
   { label: 'Step 12b/17 — Scheduled mileage (TfL timetables)',      script: 'fetch-scheduled-mileage.js' },
   { label: 'Step 12c/17 — Route performance PDFs (TfL QSI)',        script: 'fetch-route-performance.js' },
   { label: 'Step 13/17 — Build classifications',                    script: 'build-classifications.js' },
@@ -80,6 +82,7 @@ const SOFT_FAIL = new Set([
   'fetch-fandom-tenders.js',
   'fetch-lots-tenders.js',
   'fetch-line-status.js',
+  'fetch-stations.js',
   'fetch-scheduled-mileage.js',
   'fetch-route-performance.js',
   'fetch-tender-programme.js',

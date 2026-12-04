@@ -5,7 +5,7 @@ import { addLiveTimer, gone, state } from '../core/nav.js';
 import { main } from '../core/shell.js';
 import { isDark } from '../core/theme.js';
 import { cmpRoute, downloadCsv, esc, nOf, num, opColor, opInitials, PROPULSION, title, TYPE_LABEL } from '../core/utils.js';
-import { bindStopPopup, bridgeDiamond, bridgesLayer, busesLayer, currentStreetworks, garageLocOk, garagePopupHtml, incidentGrave, incidentHeat, LAYER_UI, makeCorridor, makeMap, streetworksLayer, trafficOrdersLayer, troItems } from '../map/layers.js';
+import { bindStopPopup, bridgeDiamond, bridgesLayer, stationLegend, stationRing, stationsLayer, busesLayer, currentStreetworks, garageLocOk, garagePopupHtml, incidentGrave, incidentHeat, LAYER_UI, makeCorridor, makeMap, streetworksLayer, trafficOrdersLayer, troItems } from '../map/layers.js';
 
 /* ════════════════════ NETWORK MAP ════════════════════ */
 const netmapState = {
@@ -406,15 +406,15 @@ export async function renderNetworkMap(){
        so the map stays readable. */
   const LY_MAX = 3, LY_REBUILD_MS = 250;
   const LY_LABEL = Object.fromEntries(LAYER_UI.map(l => [l.k, l.label]));
-  const LY_NAME = { garages:'garages', stops:'stops', live:'live buses', bridges:'low bridges', inc:'collisions', sw:'street works', tro:'traffic orders' };
-  const LY_MIN_ZOOM = { bridges:12, inc:13, sw:14, tro:14 };
+  const LY_NAME = { garages:'garages', stops:'stops', live:'live buses', stations:'stations', bridges:'low bridges', inc:'collisions', sw:'street works', tro:'traffic orders' };
+  const LY_MIN_ZOOM = { stations:11, bridges:12, inc:13, sw:14, tro:14 };
   const needsFocus = k => k === 'live' || k === 'stops';
   const fmtN = n => n.toLocaleString('en-GB');
   const plural = (n, one, many = one + 's') => `${fmtN(n)} ${n === 1 ? one : many}`;
   const dot = c => `<span class="nm-dot" style="background:${c}"></span>`;
   const chip = (swatch, text) => `<span class="nm-chip">${swatch}${text}</span>`;
   st.gScope = 'route';
-  st.ly = { garages:true, stops:false, live:false, bridges:false, inc:false, sw:false, tro:false };
+  st.ly = { garages:true, stops:false, live:false, stations:false, bridges:false, inc:false, sw:false, tro:false };
 
   const filteredNow = () => !!(st.scopeIds || st.pinIds || st.f.type.size || st.f.prop.size || st.f.deck.size || st.f.freq.size || st.f.op.size);
   const visibleNames = () => { const v = new Set(); for(const n of allNames) if(st.pills.includes(n.toUpperCase()) || passes(n)) v.add(n); return v; };
@@ -430,7 +430,7 @@ export async function renderNetworkMap(){
     return corridors.get(key);
   };
 
-  const LY_DESC = { garages:'Every garage, or the selected routes’ own', stops:'Every stop on the selected routes', live:'Live positions, refreshed every ~15 s', bridges:'Zoom in to see each bridge', inc:'Bus and coach collisions, 2021 to 2025', sw:'Zoom in to see current works', tro:'Zoom in to see each order', pin:'Drop a pin and list every route within a radius' };
+  const LY_DESC = { garages:'Every garage, or the selected routes’ own', stops:'Every stop on the selected routes', live:'Live positions, refreshed every ~15 s', stations:'Tube, Overground, Elizabeth line, DLR, tram and rail', bridges:'Zoom in to see each bridge', inc:'Bus and coach collisions, 2021 to 2025', sw:'Zoom in to see current works', tro:'Zoom in to see each order', pin:'Drop a pin and list every route within a radius' };
   const lyNotes = {};
   const renderLyNotes = () => {
     for(const k of Object.keys(LY_DESC)){
@@ -533,6 +533,21 @@ export async function renderNetworkMap(){
         if(nextIn <= 0){ nextIn = 999; poll(); }
       }, 1000));
       return { remove(){ clearInterval(timer); liveCount = null; if(layer) state.map.removeLayer(layer); } };
+    },
+
+    async stations(scope, alive){
+      const all = await D.stations(); if(!alive()) return null; if(!all) return unavailable('stations');
+      const legend = list => stationLegend(list).map(([, label, c]) => chip(stationRing(c, 9), label)).join('');
+      if(scope.length){
+        const near = corridorFor(scope), list = all.filter(s => near(s.lat, s.lng, 400));
+        const layer = stationsLayer(list).addTo(state.map);
+        setLyNote('stations', `${plural(list.length, 'station')} within 400 m${list.length ? ' · ' + legend(list) : ''}`);
+        return { remove: () => state.map.removeLayer(layer) };
+      }
+      let seen = [];
+      return viewportLayer('stations', { items:all, pos:s => [s.lat, s.lng], build:list => stationsLayer(seen = list), cap:500,
+        gated:`Zoom in to see stations (${fmtN(all.length)} across the bus network)`,
+        shown:n => `${plural(n, 'station')} in view${n ? ' · ' + legend(seen) : ''}` });
     },
 
     async bridges(scope, alive){

@@ -4,7 +4,7 @@ import { garagePinIcon } from '../core/incoming.js';
 import { addLiveTimer, gone, state } from '../core/nav.js';
 import { isDark } from '../core/theme.js';
 import { esc, haversineM, nOf } from '../core/utils.js';
-import { bindStopPopup, bridgeDiamond, bridgesLayer, busesLayer, currentStreetworks, garageLocOk, garagePopupHtml, incidentLayers, makeCorridor, makeMap, streetworksLayer, trafficOrdersLayer, troItems } from './layers.js';
+import { bindStopPopup, bridgeDiamond, bridgesLayer, stationLegend, stationRing, stationsLayer, busesLayer, currentStreetworks, garageLocOk, garagePopupHtml, incidentLayers, makeCorridor, makeMap, streetworksLayer, trafficOrdersLayer, troItems } from './layers.js';
 
 /* ── Route map ────────────────────────────────────────────────────────── */
 
@@ -95,6 +95,24 @@ export async function initRouteMap(route, m = {}, tok = state.navToken){
     document.getElementById(id)?.remove();
     if(html) el.insertAdjacentHTML('afterend', `<div class="legendrow" id="${id}" style="margin-top:8px">${html}</div>`);
   };
+
+  /* Rail stations within 400 m of the route: where it meets the tube, Overground, Elizabeth line, DLR, tram and rail. */
+  let stationLayer = null, stationOn = false;
+  const stationBtn = document.getElementById('stationBtn');
+  stationBtn?.addEventListener('click', async () => {
+    stationOn = !stationOn;
+    stationBtn.classList.toggle('on', stationOn);
+    if(!stationOn){ if(stationLayer){ state.map.removeLayer(stationLayer); stationLayer = null; } layerNote('stationNote'); return; }
+    const all = await D.stations();
+    if(gone(tok) || !stationOn) return;   // navigated away or toggled off while loading
+    if(!all){ layerNote('stationNote', '<span>Station data is unavailable right now.</span>'); return; }
+    const near = all.filter(s => nearRoute(s.lat, s.lng, 400));
+    stationLayer = stationsLayer(near).addTo(state.map);
+    const chip = (c, t) => `<span style="display:inline-flex;align-items:center;gap:5px;margin-right:10px"><span style="display:inline-block">${stationRing(c, 9)}</span>${t}</span>`;
+    layerNote('stationNote', near.length
+      ? `<span>${near.length} station${near.length===1?'':'s'} within 400 m: ${stationLegend(near).map(([, label, c]) => chip(c, label)).join('')}</span>`
+      : `<span>No rail, tube or tram stations within 400 m of this route.</span>`);
+  });
 
   let bridgeLayer = null, bridgeOn = false;
   const bridgeBtn = document.getElementById('bridgeBtn');

@@ -56,6 +56,8 @@ F('datasets keep the pipeline shape (route-meta.data.routes keyed by id)', !!rea
 /* attribution carries the licences that need it */
 const attrOf = n => read(join(V1, n + '.json')).meta.attribution.map(a => a.id);
 F('tenders credits the community wiki (CC BY-SA)', attrOf('tenders').includes('fandom'));
+{ const st = read(join(V1, 'stations.json')).data.stations;
+  F(`stations: rail stations with position, modes and lines (${st.length})`, st.length >= 400 && st.every(s => s.name && Number.isFinite(s.lat) && Number.isFinite(s.lng) && s.modes.length) && st.some(s => s.name === 'Stratford' && s.modes.includes('elizabeth-line') && s.lines.includes('Jubilee'))); }
 F('fleet credits DVLA; bridges credit OpenStreetMap', attrOf('fleet').includes('dvla') && attrOf('bridges').includes('osm'));
 
 /* OpenAPI */

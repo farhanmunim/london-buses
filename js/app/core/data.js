@@ -90,6 +90,7 @@ export const D = {
   destinations:() => get('/route-destinations').then(d => d?.routes ?? d ?? {}),   // outbound / inbound termini per route
   routePerf:   () => get('/route-performance'),                          // TfL QSI + mileage per period — may be absent while its crawler finishes
   schedMiles:  () => get('/scheduled-mileage'),                          // timetable-derived daily km — may be absent while its crawler finishes
+  stations:    () => get('/stations').then(d => d?.stations ?? null),    // TfL StopPoint: tube, Overground, Elizabeth line, DLR, tram, National Rail
   bridges:     () => get('/bridges').then(d => d?.bridges ?? []),        // static snapshot — TfL EPOWR height restrictions
   accidents:   () => get('/accidents').then(d => d ?? null),             // static snapshot — DfT STATS19, bus/coach-involved
   liveStatus:  (r) => tflLive(TFL + '/Line/' + encodeURIComponent(r) + '/Status'),                 // never cached — re-polled

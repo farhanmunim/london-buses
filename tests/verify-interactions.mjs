@@ -82,6 +82,10 @@ await page.click('#dirSeg button[data-d="inbound"]'); await page.waitForTimeout(
 F('route: direction segment switches', await page.evaluate(() => document.querySelector('#dirSeg button[data-d="inbound"]').classList.contains('on')));
 await page.click('#stopsBtn'); await page.waitForTimeout(400);
 F('route: stops toggle lights', await page.evaluate(() => document.getElementById('stopsBtn').classList.contains('on')));
+await page.click('#stationBtn'); await page.waitForTimeout(1200);
+F('route: stations toggle draws + notes', /stations? within 400 m/.test(await txt('#stationNote')) && (await page.locator('.stn-ring').count()) >= 1);
+await page.click('#stationBtn'); await page.waitForTimeout(400);
+F('route: stations toggle off removes them', (await page.locator('#stationNote').count()) === 0 && (await page.locator('.stn-ring').count()) === 0);
 await page.click('#bridgeBtn'); await page.waitForTimeout(1200);
 F('route: bridges toggle draws + notes', /height restriction/.test(await txt('#bridgeNote')));
 await page.click('#bridgeBtn'); await page.waitForTimeout(400);
