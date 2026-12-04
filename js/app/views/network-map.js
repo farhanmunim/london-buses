@@ -360,17 +360,16 @@ export async function renderNetworkMap(){
   /* ── selected-route cards: one route gets the full card, several get compact cards in their line colour ── */
   const shortDest = x => String(x?.destination ?? '').replace(/,.*$/, '').trim();
   const corridor = p => { const d = dest?.[p] ?? dest?.[p.toLowerCase()]; const a = shortDest(d?.outbound), b = shortDest(d?.inbound); return a && b ? `${a} ⇄ ${b}` : a || b || ''; };
-  const fmtMonth = iso => iso ? new Date(iso).toLocaleDateString('en-GB', { month:'short', year:'numeric' }) : null;
   function cardsHtml(){
     const one = st.pills.length === 1;
     return st.pills.map(p => {
       const m = meta?.[p] ?? {};
       const t = typeInfo.get(p), col = focusColor(p), where = corridor(p);
       const sub = [m.operator ? shortOp(m.operator) : null, m.garageName ?? null, !one && num(m.pvr) ? `PVR ${m.pvr}` : null].filter(Boolean).map(esc).join(' · ');
-      const facts = one ? [num(m.pvr) ? ['PVR', m.pvr] : null, num(m.lengthKm) ? ['Length', `${m.lengthKm} km`] : null, m.propulsion ? ['Power', title(m.propulsion)] : null, m.contractEnd ? ['Contract to', fmtMonth(m.contractEnd)] : null].filter(Boolean) : [];
+      const facts = one ? [m.operator ? ['Operator', shortOp(m.operator)] : null, num(m.pvr) ? ['PVR', m.pvr] : null, m.propulsion ? ['Power', title(m.propulsion)] : null].filter(Boolean) : [];
       return `<div class="netmap-card ${one ? 'full' : 'compact'}" style="border-left-color:${col}">
         <span class="rnum ${esc(t)}">${esc(p)}</span>
-        <div class="t"><b>${esc(where || m.operator || '')}</b><small><i class="nm-dot" style="background:${col}"></i>${where ? sub : [TYPE_LABEL[t], m.garageName].filter(Boolean).map(esc).join(' · ')}</small></div>
+        <div class="t"><b>${esc(where || m.operator || '')}</b>${one ? '' : `<small><i class="nm-dot" style="background:${col}"></i>${where ? sub : [TYPE_LABEL[t], m.garageName].filter(Boolean).map(esc).join(' · ')}</small>`}</div>
         <button class="close" data-rm="${esc(p)}" aria-label="Remove ${esc(p)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         ${one ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl><a class="open" href="#/route/${encodeURIComponent(p)}">Open route ›</a>` : `<a class="go" href="#/route/${encodeURIComponent(p)}" aria-label="Open route ${esc(p)}" title="Open route ${esc(p)}">›</a>`}
       </div>`;

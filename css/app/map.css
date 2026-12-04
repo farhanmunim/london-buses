@@ -94,7 +94,7 @@ main.fullbleed{max-width:none;display:flex;flex-direction:column;padding:0}
 .nm-legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding:8px 13px 11px;font-size:11.5px;color:var(--tx2)}
 .nm-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .nm-legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
-.nm-badge{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;margin-left:5px}
+.nm-badge{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:16px;height:16px;padding:1px 4px 0;border-radius:999px;background:var(--acc);color:#fff;font-size:10px;font-weight:700;margin-left:5px}
 .nm-term{transform:translate(-50%,-50%);display:inline-block;color:#fff;border:1.5px solid #fff;border-radius:7px;padding:1px 5px;font-family:var(--mono);font-weight:700;font-size:9.5px;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.35)}
 .nm-filters{padding:11px 13px 6px;display:flex;flex-direction:column;gap:11px;max-height:32dvh;overflow-y:auto}
 .nm-group-h{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
@@ -111,7 +111,7 @@ main.fullbleed{max-width:none;display:flex;flex-direction:column;padding:0}
 .netmap-card .close:hover,.netmap-card .go:hover{color:var(--tx);background:var(--bg)}
 .netmap-card .go{order:3}.netmap-card .close{order:4}
 .netmap-card.full{padding:10px 10px 10px 12px;gap:0 10px}
-.netmap-card .facts{order:5;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--bd)}
+.netmap-card .facts{order:5;grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px 12px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--bd)}
 .netmap-card .facts div{min-width:0}
 .netmap-card .facts dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);margin-bottom:1px}
 .netmap-card .facts dd{margin:0;font-size:12.5px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
