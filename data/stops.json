@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-03T02:39:32Z",
-  "stop_count": 20002,
+  "generated_at_utc": "2026-12-04T04:38:29Z",
+  "stop_count": 20003,
   "stops": {
     "1500617": {
       "name": "Lee Valley Campsite",
@@ -4309,7 +4309,7 @@
       ]
     },
     "210021903892": {
-      "name": "Watford Junction Railway Station",
+      "name": "Watford Junction Station",
       "indicator": "Stop 1",
       "lat": 51.66335,
       "lon": -0.39629,
@@ -6891,7 +6891,7 @@
       ]
     },
     "40004405141B": {
-      "name": "Esher High School",
+      "name": "Esher C of E School",
       "indicator": "o/s",
       "lat": 51.37528,
       "lon": -0.36909,
@@ -7373,7 +7373,7 @@
       ]
     },
     "40004406038B": {
-      "name": "Clock Tower",
+      "name": "Epsom Clock Tower",
       "indicator": "Stop B",
       "lat": 51.33326,
       "lon": -0.26883,
@@ -15732,8 +15732,8 @@
     "490000156M": {
       "name": "New Cross Gate Station",
       "indicator": "Stop M",
-      "lat": 51.47487,
-      "lon": -0.04112,
+      "lat": 51.47486,
+      "lon": -0.04113,
       "routes": [
         "136",
         "21",
@@ -16758,7 +16758,6 @@
       "routes": [
         "114",
         "398",
-        "H13",
         "N118"
       ]
     },
@@ -16770,7 +16769,6 @@
       "routes": [
         "331",
         "E7",
-        "H13",
         "U1"
       ]
     },
@@ -16860,7 +16858,7 @@
       ]
     },
     "490000200E": {
-      "name": ".Russell Square",
+      "name": "Russell Square",
       "indicator": "Stop E",
       "lat": 51.52233,
       "lon": -0.12713,
@@ -21879,7 +21877,7 @@
     },
     "490000924Y": {
       "name": "Grove Lane",
-      "indicator": "Stop ->N",
+      "indicator": "->N",
       "lat": 51.32431,
       "lon": -0.1519,
       "routes": [
@@ -24671,8 +24669,8 @@
     "490001128M": {
       "name": "Hackney Downs Station  / Dalston Lane",
       "indicator": "Stop M",
-      "lat": 51.54916,
-      "lon": -0.06056,
+      "lat": 51.54901,
+      "lon": -0.06092,
       "routes": [
         "30",
         "56"
@@ -25529,7 +25527,7 @@
     "490001176N": {
       "name": "Lee Station",
       "indicator": "Stop A",
-      "lat": 51.44839,
+      "lat": 51.44838,
       "lon": 0.01304,
       "routes": [
         "202",
@@ -32950,7 +32948,7 @@
     },
     "490002523BS": {
       "name": "Blair Street",
-      "indicator": "Stop ->N",
+      "indicator": "->N",
       "lat": 51.5138,
       "lon": -0.00145,
       "routes": [
@@ -47059,7 +47057,7 @@
       ]
     },
     "490003975P": {
-      "name": "Mayplace Rd West / Bexleyheath Clock Twr",
+      "name": "Bexleyheath Clock Tower",
       "indicator": "Stop P",
       "lat": 51.45686,
       "lon": 0.14808,
@@ -47468,7 +47466,7 @@
       "name": "Billingsgate Market",
       "indicator": "->S",
       "lat": 51.5062,
-      "lon": -0.01048,
+      "lon": -0.01049,
       "routes": [
         "D3",
         "D8",
@@ -49447,8 +49445,8 @@
     "490004168N": {
       "name": "Haslemere Avenue",
       "indicator": "Stop V",
-      "lat": 51.49883,
-      "lon": -0.32762,
+      "lat": 51.49885,
+      "lon": -0.32764,
       "routes": [
         "195",
         "E8"
@@ -52376,7 +52374,7 @@
       ]
     },
     "490004377F": {
-      "name": "Teddington / Broad Street",
+      "name": "Broad Street / Teddington",
       "indicator": "Stop F",
       "lat": 51.42595,
       "lon": -0.33687,
@@ -56134,7 +56132,7 @@
       ]
     },
     "490004695A": {
-      "name": "Denmark Street",
+      "name": "Tottenham Court Rd Stn  / Denmark Street",
       "indicator": "Stop A",
       "lat": 51.51438,
       "lon": -0.12977,
@@ -63137,8 +63135,8 @@
     "490005242N": {
       "name": "Christopher Avenue",
       "indicator": "Stop W",
-      "lat": 51.5011,
-      "lon": -0.32964,
+      "lat": 51.50079,
+      "lon": -0.32932,
       "routes": [
         "195",
         "E8"
@@ -80757,8 +80755,8 @@
     "490006538E": {
       "name": "Eltham College",
       "indicator": "->E",
-      "lat": 51.43748,
-      "lon": 0.04065,
+      "lat": 51.43745,
+      "lon": 0.04062,
       "routes": [
         "638"
       ]
@@ -96610,7 +96608,7 @@
     "490007747S": {
       "name": "Handen Road",
       "indicator": "Stop E",
-      "lat": 51.45303,
+      "lat": 51.45302,
       "lon": 0.01192,
       "routes": [
         "202",
@@ -100195,7 +100193,7 @@
       "name": "Heather Road",
       "indicator": "Stop R",
       "lat": 51.43804,
-      "lon": 0.0175,
+      "lon": 0.01748,
       "routes": [
         "261",
         "SL4"
@@ -109892,8 +109890,8 @@
     "490008705W": {
       "name": "Kidbrooke Grove",
       "indicator": "Stop E",
-      "lat": 51.47403,
-      "lon": 0.02025,
+      "lat": 51.47405,
+      "lon": 0.02038,
       "routes": [
         "286",
         "335",
@@ -114746,8 +114744,8 @@
     "490009060B": {
       "name": "Burnt Ash Road / Lee Road",
       "indicator": "Stop F",
-      "lat": 51.45584,
-      "lon": 0.01159,
+      "lat": 51.45583,
+      "lon": 0.01157,
       "routes": [
         "202",
         "261",
@@ -122004,8 +122002,8 @@
     "490009599N": {
       "name": "Manor Way",
       "indicator": "Stop P",
-      "lat": 51.45927,
-      "lon": 0.00994,
+      "lat": 51.45918,
+      "lon": 0.00995,
       "routes": [
         "202",
         "SL4"
@@ -125336,7 +125334,7 @@
       "name": "Micheldever Road",
       "indicator": "Stop G",
       "lat": 51.45159,
-      "lon": 0.01215,
+      "lon": 0.01213,
       "routes": [
         "202",
         "261",
@@ -144455,7 +144453,7 @@
       "name": "Priory Park",
       "indicator": "Stop R",
       "lat": 51.46207,
-      "lon": 0.00976,
+      "lon": 0.00975,
       "routes": [
         "202",
         "SL4"
@@ -151893,7 +151891,7 @@
     "490011771G": {
       "name": "Royal Parade",
       "indicator": "Stop G",
-      "lat": 51.46767,
+      "lat": 51.46766,
       "lon": 0.00759,
       "routes": [
         "108",
@@ -158380,7 +158378,7 @@
       ]
     },
     "490012245K": {
-      "name": "Southall Town Hall",
+      "name": "Hamilton Road",
       "indicator": "Stop AP",
       "lat": 51.51076,
       "lon": -0.37527,
@@ -159248,7 +159246,7 @@
       ]
     },
     "490012314W": {
-      "name": "South Mead",
+      "name": "Saracens High School / South Mead",
       "indicator": "Stop QK",
       "lat": 51.60249,
       "lon": -0.24251,
@@ -162028,8 +162026,8 @@
     "490012566W": {
       "name": "Oakhill Road Sutton",
       "indicator": "Stop ->W",
-      "lat": 51.36958,
-      "lon": -0.18825,
+      "lat": 51.36962,
+      "lon": -0.18695,
       "routes": [
         "S1"
       ]
@@ -164744,8 +164742,8 @@
     "490012755W": {
       "name": "St Katharine Cree",
       "indicator": "Stop W",
-      "lat": 51.51327,
-      "lon": -0.07938,
+      "lat": 51.51325,
+      "lon": -0.07922,
       "routes": [
         "25",
         "N25",
@@ -167969,7 +167967,7 @@
       "name": "Shooters Hill Road / Kidbrooke Park Road",
       "indicator": "Stop D",
       "lat": 51.47438,
-      "lon": 0.0227,
+      "lon": 0.02268,
       "routes": [
         "132",
         "178",
@@ -176776,6 +176774,15 @@
         "N3"
       ]
     },
+    "490013611E": {
+      "name": "Oakhill Road Sutton",
+      "indicator": "Stop ->E",
+      "lat": 51.36967,
+      "lon": -0.18472,
+      "routes": [
+        "S2"
+      ]
+    },
     "490013611S": {
       "name": "Thicket Road / Oakhill Road",
       "indicator": "->S",
@@ -179479,8 +179486,8 @@
     "490013782N": {
       "name": "Treewall Gardens",
       "indicator": "Stop L",
-      "lat": 51.42623,
-      "lon": 0.02105,
+      "lat": 51.42622,
+      "lon": 0.02103,
       "routes": [
         "126",
         "261",
@@ -184557,8 +184564,8 @@
     "490014149S": {
       "name": "Walpole Road",
       "indicator": "Stop M",
-      "lat": 51.42139,
-      "lon": -0.17491,
+      "lat": 51.42166,
+      "lon": -0.17473,
       "routes": [
         "131",
         "219",
@@ -188808,8 +188815,8 @@
     "490014480N": {
       "name": "Westhorne Avenue",
       "indicator": "Stop C",
-      "lat": 51.44708,
-      "lon": 0.01381,
+      "lat": 51.44706,
+      "lon": 0.01379,
       "routes": [
         "202",
         "261",
@@ -199297,8 +199304,8 @@
     "490015292N": {
       "name": "Baring Road / Coopers Lane",
       "indicator": "Stop P",
-      "lat": 51.43524,
-      "lon": 0.01998,
+      "lat": 51.43523,
+      "lon": 0.01996,
       "routes": [
         "261",
         "273",
@@ -199310,7 +199317,7 @@
       "name": "Baring Road / Coopers Lane",
       "indicator": "Stop T",
       "lat": 51.43575,
-      "lon": 0.01967,
+      "lon": 0.01965,
       "routes": [
         "261",
         "273",
@@ -201771,7 +201778,7 @@
       ]
     },
     "490015463M": {
-      "name": "Palace Garden",
+      "name": "Palace Gardens Terrace",
       "indicator": "Stop M",
       "lat": 51.50971,
       "lon": -0.19343,

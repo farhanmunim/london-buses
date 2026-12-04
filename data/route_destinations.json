@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-03T02:32:55Z",
+  "generated_at_utc": "2026-12-04T04:29:11Z",
   "route_count": 677,
   "routes": {
     "1": {
@@ -7,14 +7,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Canada Water",
-        "qualifier": "Canada Water Bus Station",
-        "full": "Canada Water"
+        "destination": "Canada Water Bus Station",
+        "qualifier": "",
+        "full": "Canada Water Bus Station"
       },
       "inbound": {
-        "destination": "Hampstead Heath",
-        "qualifier": "South End Green",
-        "full": "Hampstead Heath, South End Green"
+        "destination": "South End Green",
+        "qualifier": "",
+        "full": "South End Green"
       }
     },
     "2": {
@@ -48,17 +48,15 @@
       }
     },
     "4": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Blackfriars Station",
+        "destination": "Blackfriars",
         "qualifier": "",
-        "full": "Blackfriars Station"
+        "full": "Blackfriars"
       },
       "inbound": {
         "destination": "Archway",
-        "qualifier": "Archway Station",
+        "qualifier": "",
         "full": "Archway"
       }
     },
@@ -123,18 +121,16 @@
       }
     },
     "9": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Hammersmith",
-        "qualifier": "Hammersmith Bus Station",
-        "full": "Hammersmith"
+        "destination": "Aldwych",
+        "qualifier": "",
+        "full": "Aldwych"
       },
       "inbound": {
-        "destination": "Aldwych",
-        "qualifier": "Aldwych / Drury Lane",
-        "full": "Aldwych"
+        "destination": "Hammersmith",
+        "qualifier": "",
+        "full": "Hammersmith"
       }
     },
     "10": {
@@ -277,14 +273,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Victoria",
-        "qualifier": "Victoria Bus Station",
-        "full": "Victoria"
+        "destination": "Victoria Bus Station",
+        "qualifier": "",
+        "full": "Victoria Bus Station"
       },
       "inbound": {
-        "destination": "Finsbury Park Station",
-        "qualifier": "Finsbury Park Interchange",
-        "full": "Finsbury Park Station, Finsbury Park Interchange"
+        "destination": "Finsbury Park Interchange",
+        "qualifier": "",
+        "full": "Finsbury Park Interchange"
       }
     },
     "20": {
@@ -582,33 +578,29 @@
       }
     },
     "40": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Clerkenwell Green",
-        "qualifier": "Clerkenwell Road",
-        "full": "Clerkenwell Green, Clerkenwell Road"
+        "destination": "Clerkenwell",
+        "qualifier": "",
+        "full": "Clerkenwell"
       },
       "inbound": {
-        "destination": "Dulwich, The Plough",
-        "qualifier": "Eynella Road / Dulwich Library",
-        "full": "Dulwich, The Plough, Eynella Road / Dulwich Library"
+        "destination": "Dulwich Library",
+        "qualifier": "",
+        "full": "Dulwich Library"
       }
     },
     "41": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Tottenham Hale",
-        "qualifier": "Tottenham Hale Bus Station",
-        "full": "Tottenham Hale"
+        "destination": "Archway",
+        "qualifier": "",
+        "full": "Archway"
       },
       "inbound": {
-        "destination": "Archway",
-        "qualifier": "Archway Station",
-        "full": "Archway"
+        "destination": "Tottenham Hale",
+        "qualifier": "",
+        "full": "Tottenham Hale"
       }
     },
     "42": {
@@ -751,14 +743,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Willesden, Bus Garage",
-        "qualifier": "Pound Lane",
-        "full": "Willesden, Bus Garage, Pound Lane"
+        "destination": "Pound Lane",
+        "qualifier": "",
+        "full": "Pound Lane"
       },
       "inbound": {
-        "destination": "Victoria",
-        "qualifier": "Victoria Bus Station",
-        "full": "Victoria"
+        "destination": "Victoria Bus Station",
+        "qualifier": "",
+        "full": "Victoria Bus Station"
       }
     },
     "53": {
@@ -1156,14 +1148,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Edgware",
-        "qualifier": "Edgware Station",
-        "full": "Edgware"
+        "destination": "Edgware Station",
+        "qualifier": "",
+        "full": "Edgware Station"
       },
       "inbound": {
-        "destination": "Stonebridge Park",
-        "qualifier": "Stonebridge Park Station",
-        "full": "Stonebridge Park"
+        "destination": "Stonebridge Park Station",
+        "qualifier": "",
+        "full": "Stonebridge Park Station"
       }
     },
     "80": {
@@ -1287,72 +1279,62 @@
       }
     },
     "90": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Feltham, Leisure West",
+        "destination": "Feltham",
         "qualifier": "",
-        "full": "Feltham, Leisure West"
+        "full": "Feltham"
       },
       "inbound": {
         "destination": "Northolt",
-        "qualifier": "Northolt Station",
+        "qualifier": "",
         "full": "Northolt"
       }
     },
     "91": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Trafalgar Square",
-        "qualifier": "Whitehall / Trafalgar Square",
+        "qualifier": "",
         "full": "Trafalgar Square"
       },
       "inbound": {
-        "destination": "Wood Green",
-        "qualifier": "Wood Green Station / River Park Road",
-        "full": "Wood Green"
+        "destination": "Wood Green Station",
+        "qualifier": "",
+        "full": "Wood Green Station"
       }
     },
     "92": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "St Raphael's North",
-        "qualifier": "Ikea Brent Park",
-        "full": "St Raphael's North, Ikea Brent Park"
-      },
-      "inbound": {
         "destination": "Ealing Hospital",
         "qualifier": "",
         "full": "Ealing Hospital"
+      },
+      "inbound": {
+        "destination": "Brent Park",
+        "qualifier": "",
+        "full": "Brent Park"
       }
     },
     "93": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Putney Bridge",
-        "qualifier": "Putney Bridge Station",
-        "full": "Putney Bridge"
+        "destination": "Putney",
+        "qualifier": "",
+        "full": "Putney"
       },
       "inbound": {
         "destination": "North Cheam",
-        "qualifier": "Priory Road",
-        "full": "North Cheam, Priory Road"
+        "qualifier": "",
+        "full": "North Cheam"
       }
     },
     "94": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Marble Arch",
-        "qualifier": "Marble Arch Station",
+        "qualifier": "",
         "full": "Marble Arch"
       },
       "inbound": {
@@ -1362,78 +1344,68 @@
       }
     },
     "95": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Shepherd's Bush",
-        "qualifier": "Shepherd's Bush Green",
+        "qualifier": "",
         "full": "Shepherd's Bush"
       },
       "inbound": {
-        "destination": "Southall, Town Hall",
+        "destination": "Southall",
         "qualifier": "",
-        "full": "Southall, Town Hall"
+        "full": "Southall"
       }
     },
     "96": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Woolwich",
-        "qualifier": "Thomas Street",
-        "full": "Woolwich, Thomas Street"
+        "qualifier": "",
+        "full": "Woolwich"
       },
       "inbound": {
         "destination": "Bluewater",
-        "qualifier": "Bluewater Shopping Centre",
+        "qualifier": "",
         "full": "Bluewater"
       }
     },
     "97": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Stratford City",
-        "qualifier": "Stratford City Bus Station",
+        "qualifier": "",
         "full": "Stratford City"
       },
       "inbound": {
-        "destination": "Chingford Station",
+        "destination": "Chingford",
         "qualifier": "",
-        "full": "Chingford Station"
+        "full": "Chingford"
       }
     },
     "98": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Holborn",
-        "qualifier": "Red Lion Square",
-        "full": "Holborn, Red Lion Square"
+        "qualifier": "",
+        "full": "Holborn"
       },
       "inbound": {
-        "destination": "Willesden, Bus Garage",
-        "qualifier": "Pound Lane",
-        "full": "Willesden, Bus Garage, Pound Lane"
+        "destination": "Willesden",
+        "qualifier": "",
+        "full": "Willesden"
       }
     },
     "99": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Bexleyheath, Shopping Centre",
-        "qualifier": "Geddes Place",
-        "full": "Bexleyheath, Shopping Centre, Geddes Place"
+        "destination": "Woolwich",
+        "qualifier": "",
+        "full": "Woolwich"
       },
       "inbound": {
-        "destination": "Woolwich",
-        "qualifier": "Beresford Sq / Woolwich Arsenal Stn",
-        "full": "Woolwich"
+        "destination": "Bexleyheath",
+        "qualifier": "",
+        "full": "Bexleyheath"
       }
     },
     "100": {
@@ -1806,9 +1778,9 @@
         "full": "Colindale Station"
       },
       "inbound": {
-        "destination": "Winchmore Hill",
-        "qualifier": "Station Road",
-        "full": "Winchmore Hill, Station Road"
+        "destination": "Station Road",
+        "qualifier": "",
+        "full": "Station Road"
       }
     },
     "126": {
@@ -2062,7 +2034,7 @@
       },
       "inbound": {
         "destination": "Watford Junction",
-        "qualifier": "Watford Junction Railway Station",
+        "qualifier": "Watford Junction Station",
         "full": "Watford Junction"
       }
     },
@@ -2761,14 +2733,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "West Brompton",
-        "qualifier": "Empress State Building / W Brompton Stn",
-        "full": "West Brompton, Empress State Building / W Brompton Stn"
+        "destination": "Empress State Building / W Brompton Stn",
+        "qualifier": "",
+        "full": "Empress State Building / W Brompton Stn"
       },
       "inbound": {
-        "destination": "Richmond",
-        "qualifier": "Richmond Bus Station",
-        "full": "Richmond"
+        "destination": "Richmond Bus Station",
+        "qualifier": "",
+        "full": "Richmond Bus Station"
       }
     },
     "191": {
@@ -2821,14 +2793,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "West Croydon",
-        "qualifier": "West Croydon Bus Station",
-        "full": "West Croydon"
+        "destination": "West Croydon Bus Station",
+        "qualifier": "",
+        "full": "West Croydon Bus Station"
       },
       "inbound": {
-        "destination": "Lower Sydenham",
-        "qualifier": "Bell Green / Sainsbury's",
-        "full": "Lower Sydenham, Bell Green / Sainsbury's"
+        "destination": "Bell Green / Sainsbury's",
+        "qualifier": "",
+        "full": "Bell Green / Sainsbury's"
       }
     },
     "195": {
@@ -2866,14 +2838,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Croydon Town Centre",
-        "qualifier": "Fairfield Halls",
-        "full": "Croydon Town Centre, Fairfield Halls"
+        "destination": "Fairfield Halls",
+        "qualifier": "",
+        "full": "Fairfield Halls"
       },
       "inbound": {
-        "destination": "Peckham",
-        "qualifier": "Peckham Bus Station",
-        "full": "Peckham"
+        "destination": "Peckham Bus Station",
+        "qualifier": "",
+        "full": "Peckham Bus Station"
       }
     },
     "198": {
@@ -3338,63 +3310,55 @@
       }
     },
     "231": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Turnpike Lane Station",
-        "qualifier": "Turnpike Lane Bus Station",
-        "full": "Turnpike Lane Station, Turnpike Lane Bus Station"
+        "destination": "Wood Green Turnpike Lane Station",
+        "qualifier": "",
+        "full": "Wood Green Turnpike Lane Station"
       },
       "inbound": {
-        "destination": "Enfield Chase",
-        "qualifier": "Enfield Chase Station",
-        "full": "Enfield Chase"
+        "destination": "Enfield",
+        "qualifier": "",
+        "full": "Enfield"
       }
     },
     "232": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Wood Green, Haringey Heartlands",
-        "qualifier": "Haringey Heartlands Coburg Road",
-        "full": "Wood Green, Haringey Heartlands, Haringey Heartlands Coburg Road"
+        "destination": "Wood Green Coburg Road",
+        "qualifier": "",
+        "full": "Wood Green Coburg Road"
       },
       "inbound": {
-        "destination": "St Raphael's",
-        "qualifier": "Mitchell Way",
-        "full": "St Raphael's, Mitchell Way"
+        "destination": "St Raphael's Estate",
+        "qualifier": "",
+        "full": "St Raphael's Estate"
       }
     },
     "233": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Swanley",
-        "qualifier": "Beechenlea Lane",
-        "full": "Swanley, Beechenlea Lane"
+        "destination": "Eltham",
+        "qualifier": "",
+        "full": "Eltham"
       },
       "inbound": {
-        "destination": "Eltham Station",
-        "qualifier": "Eltham Bus Station",
-        "full": "Eltham Station, Eltham Bus Station"
+        "destination": "Swanley",
+        "qualifier": "",
+        "full": "Swanley"
       }
     },
     "234": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Archway Station",
+        "destination": "Archway",
         "qualifier": "",
-        "full": "Archway Station"
+        "full": "Archway"
       },
       "inbound": {
-        "destination": "Barnet, The Spires",
-        "qualifier": "The Spires",
-        "full": "Barnet, The Spires"
+        "destination": "Barnet",
+        "qualifier": "",
+        "full": "Barnet"
       }
     },
     "235": {
@@ -3738,7 +3702,7 @@
       },
       "inbound": {
         "destination": "Watford Junction",
-        "qualifier": "Watford Junction Railway Station",
+        "qualifier": "Watford Junction Station",
         "full": "Watford Junction"
       }
     },
@@ -4137,14 +4101,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Rainham, Abbey Wood Lane",
-        "qualifier": "Abbey Wood Lane",
-        "full": "Rainham, Abbey Wood Lane"
+        "destination": "Abbey Wood Lane",
+        "qualifier": "",
+        "full": "Abbey Wood Lane"
       },
       "inbound": {
-        "destination": "Barking",
-        "qualifier": "Barking Station",
-        "full": "Barking"
+        "destination": "Barking Station",
+        "qualifier": "",
+        "full": "Barking Station"
       }
     },
     "288": {
@@ -4362,14 +4326,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Kensal Rise",
-        "qualifier": "Kensal Rise Station",
-        "full": "Kensal Rise"
+        "destination": "Kensal Rise Station",
+        "qualifier": "",
+        "full": "Kensal Rise Station"
       },
       "inbound": {
-        "destination": "Mill Hill Broadway",
-        "qualifier": "Mill Hill Broadway Station",
-        "full": "Mill Hill Broadway"
+        "destination": "Mill Hill Broadway Station",
+        "qualifier": "",
+        "full": "Mill Hill Broadway Station"
       }
     },
     "303": {
@@ -4692,14 +4656,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Brent Cross, Shopping Centre",
+        "destination": "Brent Cross Shopping Centre",
         "qualifier": "",
-        "full": "Brent Cross, Shopping Centre"
+        "full": "Brent Cross Shopping Centre"
       },
       "inbound": {
-        "destination": "Barnet, The Spires",
-        "qualifier": "The Spires",
-        "full": "Barnet, The Spires"
+        "destination": "The Spires",
+        "qualifier": "",
+        "full": "The Spires"
       }
     },
     "327": {
@@ -4857,14 +4821,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Harrow",
-        "qualifier": "Harrow Bus Station",
-        "full": "Harrow"
+        "destination": "Harrow Bus Station",
+        "qualifier": "",
+        "full": "Harrow Bus Station"
       },
       "inbound": {
-        "destination": "Edgware",
-        "qualifier": "Edgware Station",
-        "full": "Edgware"
+        "destination": "Edgware Station",
+        "qualifier": "",
+        "full": "Edgware Station"
       }
     },
     "341": {
@@ -5202,14 +5166,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Lakeside",
-        "qualifier": "Lakeside Bus Station",
-        "full": "Lakeside"
+        "destination": "Lakeside Bus Station",
+        "qualifier": "",
+        "full": "Lakeside Bus Station"
       },
       "inbound": {
-        "destination": "Romford, Mercury Gardens",
-        "qualifier": "Mercury Gardens",
-        "full": "Romford, Mercury Gardens"
+        "destination": "Mercury Gardens",
+        "qualifier": "",
+        "full": "Mercury Gardens"
       }
     },
     "371": {
@@ -5352,65 +5316,73 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Millbrook Park",
-        "qualifier": "",
-        "full": "Millbrook Park"
+        "destination": "Mill Hill East, Millbrook Park",
+        "qualifier": "Millbrook Park",
+        "full": "Mill Hill East, Millbrook Park"
       },
       "inbound": {
-        "destination": "Southgate Station",
-        "qualifier": "",
-        "full": "Southgate Station"
+        "destination": "Southgate",
+        "qualifier": "Southgate Station",
+        "full": "Southgate"
       }
     },
     "383": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "Finchley Memorial Hospital",
         "qualifier": "",
         "full": "Finchley Memorial Hospital"
       },
       "inbound": {
-        "destination": "Barnet",
-        "qualifier": "",
-        "full": "Barnet"
+        "destination": "Barnet, The Spires",
+        "qualifier": "The Spires",
+        "full": "Barnet, The Spires"
       }
     },
     "384": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Edgware",
-        "qualifier": "",
-        "full": "Edgware"
+        "destination": "Cockfosters",
+        "qualifier": "Cockfosters Station",
+        "full": "Cockfosters"
       },
       "inbound": {
-        "destination": "Cockfosters",
-        "qualifier": "",
-        "full": "Cockfosters"
+        "destination": "Edgware",
+        "qualifier": "Edgware Station",
+        "full": "Edgware"
       }
     },
     "385": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Crooked Billet Sainsbury's",
-        "qualifier": "",
-        "full": "Crooked Billet Sainsbury's"
+        "destination": "Crooked Billet, Sainsbury's",
+        "qualifier": "Salisbury Hall Sainsbury's",
+        "full": "Crooked Billet, Sainsbury's, Salisbury Hall Sainsbury's"
       },
       "inbound": {
-        "destination": "Chingford",
+        "destination": "Chingford Station",
         "qualifier": "",
-        "full": "Chingford"
+        "full": "Chingford Station"
       }
     },
     "386": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "Blackheath Village",
-        "qualifier": "",
-        "full": "Blackheath Village"
+        "qualifier": "Royal Parade",
+        "full": "Blackheath Village, Royal Parade"
       },
       "inbound": {
         "destination": "Woolwich",
-        "qualifier": "",
+        "qualifier": "Woolwich Arsenal Station",
         "full": "Woolwich"
       }
     },
@@ -5441,43 +5413,37 @@
       }
     },
     "390": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Victoria",
-        "qualifier": "Victoria Bus Station",
+        "qualifier": "",
         "full": "Victoria"
       },
       "inbound": {
         "destination": "Archway",
-        "qualifier": "Archway Station",
+        "qualifier": "",
         "full": "Archway"
       }
     },
     "393": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Chalk Farm",
-        "qualifier": "Chalk Farm Road / Morrisons",
-        "full": "Chalk Farm"
+        "destination": "Chalk Farm Morrisons",
+        "qualifier": "",
+        "full": "Chalk Farm Morrisons"
       },
       "inbound": {
-        "destination": "Clapton Pond",
-        "qualifier": "Lea Bridge Roundabout",
-        "full": "Clapton Pond, Lea Bridge Roundabout"
+        "destination": "Clapton",
+        "qualifier": "",
+        "full": "Clapton"
       }
     },
     "394": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Islington, Angel",
-        "qualifier": "Tolpuddle St / Islington Police Station",
-        "full": "Islington, Angel, Tolpuddle St / Islington Police Station"
+        "destination": "Islington Tolpuddle Street",
+        "qualifier": "",
+        "full": "Islington Tolpuddle Street"
       },
       "inbound": {
         "destination": "Homerton Hospital",
@@ -5486,168 +5452,146 @@
       }
     },
     "395": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Greenford, Westway Cross",
-        "qualifier": "Westway Cross Retail Park",
-        "full": "Greenford, Westway Cross, Westway Cross Retail Park"
+        "destination": "Harrow",
+        "qualifier": "",
+        "full": "Harrow"
       },
       "inbound": {
-        "destination": "Harrow",
-        "qualifier": "Harrow Bus Station",
-        "full": "Harrow"
+        "destination": "Westway Cross",
+        "qualifier": "",
+        "full": "Westway Cross"
       }
     },
     "396": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Ilford Broadway",
-        "qualifier": "Roden Street",
-        "full": "Ilford Broadway, Roden Street"
+        "destination": "Ilford Sainsbury's",
+        "qualifier": "",
+        "full": "Ilford Sainsbury's"
       },
       "inbound": {
-        "destination": "King George Hospital",
+        "destination": "Little Heath King George Hospital",
         "qualifier": "",
-        "full": "King George Hospital"
+        "full": "Little Heath King George Hospital"
       }
     },
     "397": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Debden",
-        "qualifier": "The Broadway",
-        "full": "Debden, The Broadway"
+        "destination": "Crooked Billet Sainsbury's",
+        "qualifier": "",
+        "full": "Crooked Billet Sainsbury's"
       },
       "inbound": {
-        "destination": "Crooked Billet, Sainsbury's",
-        "qualifier": "Salisbury Hall Sainsbury's",
-        "full": "Crooked Billet, Sainsbury's, Salisbury Hall Sainsbury's"
+        "destination": "Debden",
+        "qualifier": "",
+        "full": "Debden"
       }
     },
     "398": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Wood End",
-        "qualifier": "Hemery Road",
-        "full": "Wood End, Hemery Road"
+        "destination": "Wood End Lilian Board Way",
+        "qualifier": "",
+        "full": "Wood End Lilian Board Way"
       },
       "inbound": {
         "destination": "Ruislip",
-        "qualifier": "Ruislip Station",
+        "qualifier": "",
         "full": "Ruislip"
       }
     },
     "399": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Hadley Wood Station",
+        "destination": "Barnet",
         "qualifier": "",
-        "full": "Hadley Wood Station"
+        "full": "Barnet"
       },
       "inbound": {
-        "destination": "Barnet, The Spires",
-        "qualifier": "The Spires",
-        "full": "Barnet, The Spires"
+        "destination": "Hadley Wood",
+        "qualifier": "",
+        "full": "Hadley Wood"
       }
     },
     "401": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Bexleyheath, Shopping Centre",
-        "qualifier": "Bexleyheath Clock Tower",
-        "full": "Bexleyheath, Shopping Centre, Bexleyheath Clock Tower"
+        "destination": "Bexleyheath",
+        "qualifier": "",
+        "full": "Bexleyheath"
       },
       "inbound": {
-        "destination": "Thamesmead",
-        "qualifier": "Thamesmead Town Centre",
-        "full": "Thamesmead"
+        "destination": "Thamesmead Town Centre",
+        "qualifier": "",
+        "full": "Thamesmead Town Centre"
       }
     },
     "403": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "West Croydon",
-        "qualifier": "West Croydon Bus Station",
-        "full": "West Croydon"
+        "destination": "Croydon",
+        "qualifier": "",
+        "full": "Croydon"
       },
       "inbound": {
         "destination": "Warlingham",
-        "qualifier": "Warlingham / Sainsbury's",
+        "qualifier": "",
         "full": "Warlingham"
       }
     },
     "404": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Caterham-on-the-Hill",
-        "qualifier": "Westway",
-        "full": "Caterham-on-the-Hill, Westway"
+        "destination": "Cane Hill",
+        "qualifier": "",
+        "full": "Cane Hill"
       },
       "inbound": {
-        "destination": "Coulsdon, Cane Hill",
-        "qualifier": "Crawford Crescent",
-        "full": "Coulsdon, Cane Hill, Crawford Crescent"
+        "destination": "Caterham",
+        "qualifier": "",
+        "full": "Caterham"
       }
     },
     "405": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "West Croydon",
-        "qualifier": "Park Street",
-        "full": "West Croydon, Park Street"
+        "destination": "Croydon Katharine Street",
+        "qualifier": "",
+        "full": "Croydon Katharine Street"
       },
       "inbound": {
         "destination": "Redhill",
-        "qualifier": "Redhill Bus Station",
+        "qualifier": "",
         "full": "Redhill"
       }
     },
     "406": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Epsom",
-        "qualifier": "Epsom Hospital",
-        "full": "Epsom"
+        "destination": "Kingston",
+        "qualifier": "",
+        "full": "Kingston"
       },
       "inbound": {
-        "destination": "Kingston",
-        "qualifier": "Cromwell Road Bus Station",
-        "full": "Kingston, Cromwell Road Bus Station"
+        "destination": "Epsom",
+        "qualifier": "",
+        "full": "Epsom"
       }
     },
     "407": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Caterham",
-        "qualifier": "Caterham Valley",
-        "full": "Caterham"
+        "destination": "Sutton",
+        "qualifier": "",
+        "full": "Sutton"
       },
       "inbound": {
-        "destination": "Sutton, Town Centre",
-        "qualifier": "Sutton / Marshall's Road",
-        "full": "Sutton, Town Centre, Sutton / Marshall's Road"
+        "destination": "Caterham",
+        "qualifier": "",
+        "full": "Caterham"
       }
     },
     "410": {
@@ -5700,14 +5644,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Morden",
-        "qualifier": "Morden Station",
-        "full": "Morden"
+        "destination": "Morden Station",
+        "qualifier": "",
+        "full": "Morden Station"
       },
       "inbound": {
-        "destination": "Sutton, Bushey Road",
-        "qualifier": "Sutton Bus Garage",
-        "full": "Sutton, Bushey Road, Sutton Bus Garage"
+        "destination": "Sutton Bus Garage",
+        "qualifier": "",
+        "full": "Sutton Bus Garage"
       }
     },
     "415": {
@@ -6261,8 +6205,8 @@
       },
       "inbound": {
         "destination": "Southall, Town Hall",
-        "qualifier": "",
-        "full": "Southall, Town Hall"
+        "qualifier": "Hamilton Road",
+        "full": "Southall, Town Hall, Hamilton Road"
       }
     },
     "483": {
@@ -6736,8 +6680,8 @@
       },
       "inbound": {
         "destination": "Grahame Park, Corner Mead",
-        "qualifier": "South Mead",
-        "full": "Grahame Park, Corner Mead, South Mead"
+        "qualifier": "Saracens High School / South Mead",
+        "full": "Grahame Park, Corner Mead, Saracens High School / South Mead"
       }
     },
     "633": {
@@ -6775,14 +6719,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Hounslow, Bus Station",
+        "destination": "Hounslow Bus Station",
         "qualifier": "",
-        "full": "Hounslow, Bus Station"
+        "full": "Hounslow Bus Station"
       },
       "inbound": {
-        "destination": "St. Paul's School",
+        "destination": "St Paul's School",
         "qualifier": "",
-        "full": "St. Paul's School"
+        "full": "St Paul's School"
       }
     },
     "638": {
@@ -7345,9 +7289,9 @@
         "full": "Barking Station"
       },
       "inbound": {
-        "destination": "Dagenham Park School",
-        "qualifier": "Ridgewell Close",
-        "full": "Dagenham Park School, Ridgewell Close"
+        "destination": "Ridgewell Close",
+        "qualifier": "",
+        "full": "Ridgewell Close"
       }
     },
     "688": {
@@ -7472,62 +7416,56 @@
     },
     "969": {
       "service_types": [
-        "Regular"
+        "Mobility"
       ],
       "outbound": {
         "destination": "Roehampton Vale",
-        "qualifier": "Roehampton Vale / Asda",
-        "full": "Roehampton Vale"
+        "qualifier": "Asda",
+        "full": "Roehampton Vale, Asda"
       },
       "inbound": {
-        "destination": "Whitton, Lincoln Avenue",
-        "qualifier": "Selkirk Road",
-        "full": "Whitton, Lincoln Avenue, Selkirk Road"
+        "destination": "Whitton",
+        "qualifier": "Gladstone Avenue",
+        "full": "Whitton, Gladstone Avenue"
       }
     },
     "A10": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Heathrow Central",
-        "qualifier": "Heathrow Central Bus Station",
-        "full": "Heathrow Central"
+        "destination": "Heathrow Airport Central",
+        "qualifier": "",
+        "full": "Heathrow Airport Central"
       },
       "inbound": {
         "destination": "Uxbridge",
-        "qualifier": "Belmont Road",
-        "full": "Uxbridge, Belmont Road"
+        "qualifier": "",
+        "full": "Uxbridge"
       }
     },
     "B11": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "South Thamesmead, Yarnton Way",
-        "qualifier": "St Andrew's Parish Church",
-        "full": "South Thamesmead, Yarnton Way, St Andrew's Parish Church"
+        "destination": "Bexleyheath Bus Garage",
+        "qualifier": "",
+        "full": "Bexleyheath Bus Garage"
       },
       "inbound": {
-        "destination": "Bexleyheath, Bus Garage",
+        "destination": "Thamesmead South",
         "qualifier": "",
-        "full": "Bexleyheath, Bus Garage"
+        "full": "Thamesmead South"
       }
     },
     "B12": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Joyden's Wood",
-        "qualifier": "St Mary's Road",
-        "full": "Joyden's Wood, St Mary's Road"
+        "destination": "Erith",
+        "qualifier": "",
+        "full": "Erith"
       },
       "inbound": {
-        "destination": "Erith",
-        "qualifier": "Erith Town Centre / Riverside",
-        "full": "Erith"
+        "destination": "Joydens Wood",
+        "qualifier": "",
+        "full": "Joydens Wood"
       }
     },
     "B13": {
@@ -7955,9 +7893,9 @@
         "full": "Mount Vernon Hospital"
       },
       "inbound": {
-        "destination": "Harrow",
-        "qualifier": "Harrow Bus Station",
-        "full": "Harrow"
+        "destination": "Harrow Bus Station",
+        "qualifier": "",
+        "full": "Harrow Bus Station"
       }
     },
     "H12": {
@@ -7965,9 +7903,9 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "South Harrow",
-        "qualifier": "South Harrow Bus Station",
-        "full": "South Harrow"
+        "destination": "South Harrow Bus Station",
+        "qualifier": "",
+        "full": "South Harrow Bus Station"
       },
       "inbound": {
         "destination": "Stanmore Station",
@@ -8000,9 +7938,9 @@
         "full": "Northwick Park Hospital"
       },
       "inbound": {
-        "destination": "Hatch End",
-        "qualifier": "St Thomas' Drive",
-        "full": "Hatch End, St Thomas' Drive"
+        "destination": "St Thomas' Drive",
+        "qualifier": "",
+        "full": "St Thomas' Drive"
       }
     },
     "H17": {
@@ -8146,8 +8084,8 @@
       ],
       "outbound": {
         "destination": "Southall, Town Hall",
-        "qualifier": "",
-        "full": "Southall, Town Hall"
+        "qualifier": "Hamilton Road",
+        "full": "Southall, Town Hall, Hamilton Road"
       },
       "inbound": {
         "destination": "Hounslow, Bus Station",
@@ -8185,14 +8123,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Hammersmith",
-        "qualifier": "Hammersmith Bus Station",
-        "full": "Hammersmith"
+        "destination": "Hammersmith Bus Station",
+        "qualifier": "",
+        "full": "Hammersmith Bus Station"
       },
       "inbound": {
-        "destination": "Hounslow West",
-        "qualifier": "Hounslow West Station",
-        "full": "Hounslow West"
+        "destination": "Hounslow West Station",
+        "qualifier": "",
+        "full": "Hounslow West Station"
       }
     },
     "H98": {
@@ -8246,7 +8184,7 @@
       ],
       "outbound": {
         "destination": "Esher",
-        "qualifier": "Esher High School",
+        "qualifier": "Esher C of E School",
         "full": "Esher"
       },
       "inbound": {
@@ -8935,14 +8873,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Trafalgar Square",
-        "qualifier": "Whitehall / Trafalgar Square",
-        "full": "Trafalgar Square"
+        "destination": "Whitehall / Trafalgar Square",
+        "qualifier": "",
+        "full": "Whitehall / Trafalgar Square"
       },
       "inbound": {
-        "destination": "Edgware",
-        "qualifier": "Edgware Station",
-        "full": "Edgware"
+        "destination": "Edgware Station",
+        "qualifier": "",
+        "full": "Edgware Station"
       }
     },
     "N53": {
