@@ -65,6 +65,31 @@ export function bridgesLayer(near){
   return layer;
 }
 
+/* Rail stations (TfL StopPoint data): one ring per station in the colour of its main mode.
+   Colours are plain mode colours; no roundel artwork. */
+export const STATION_MODES = [
+  ['tube', 'Underground', '#dc241f'], ['elizabeth-line', 'Elizabeth line', '#6950a1'], ['overground', 'Overground', '#ee7c0e'],
+  ['dlr', 'DLR', '#00a4a7'], ['tram', 'Tram', '#5fb526'], ['national-rail', 'National Rail', '#1d3f8f'],
+];
+const STATION_MODE = Object.fromEntries(STATION_MODES.map(([k, label, c]) => [k, { label, c }]));
+export const stationColour = s => (STATION_MODES.find(([k]) => (s.modes ?? []).includes(k)) ?? [, , '#64748b'])[2];
+export const stationRing = (c, sz=13) => `<div class="stn-ring" style="width:${sz}px;height:${sz}px;background:#fff;border:${Math.max(2.5, sz / 4.2).toFixed(1)}px solid ${c};border-radius:50%;box-shadow:0 0 0 1px #fff,0 1px 2.5px rgba(0,0,0,.3)"></div>`;
+export function stationsLayer(list){
+  const layer = L.layerGroup();
+  const mchip = m => `<span style="display:inline-flex;align-items:center;gap:5px;margin:0 8px 3px 0;white-space:nowrap"><i style="width:8px;height:8px;border-radius:50%;background:${STATION_MODE[m]?.c ?? '#64748b'};display:inline-block"></i>${esc(STATION_MODE[m]?.label ?? title(m))}</span>`;
+  for(const s of list){
+    L.marker([s.lat, s.lng], { icon: L.divIcon({ className:'', html: stationRing(stationColour(s)), iconSize:[13,13], iconAnchor:[6.5,6.5] }), zIndexOffset: 150 })
+      .bindTooltip(esc(s.name), { direction:'top', offset:[0,-5] })
+      .bindPopup(() => `<div style="min-width:180px"><b style="font-size:13px">${esc(s.name)}</b>
+        <div style="color:var(--tx2);margin:4px 0 0;display:flex;flex-wrap:wrap">${(s.modes ?? []).map(mchip).join('')}</div>
+        ${(s.lines ?? []).length ? `<div style="border-top:1px solid var(--bd);margin-top:5px;padding-top:5px;color:var(--tx2)">${s.lines.map(esc).join(' · ')}</div>` : ''}</div>`)
+      .addTo(layer);
+  }
+  return layer;
+}
+/* The legend chips for the modes present in a list of stations. */
+export const stationLegend = list => STATION_MODES.filter(([k]) => list.some(s => (s.modes ?? []).includes(k)));
+
 const SEV = { fatal:{ c:'#111827', r:6, label:'Fatal' }, serious:{ c:'#ea580c', r:5, label:'Serious' }, slight:{ c:'#f59e0b', r:3.5, label:'Slight' } };
 /* Collisions: density as a heat layer (all severities, weighted), with clickable markers for the grave ones —
    serious and fatal stay clickable for the full record. */
@@ -202,6 +227,7 @@ export const LAYER_UI = [
   { k:'garages', label:'Garages', icon:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 9v11h14V9"/></svg>` },
   { k:'stops', label:'Stops', icon:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>` },
   { k:'live', label:'Live buses', icon:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="13" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg>` },
+  { k:'stations', label:'Stations', icon:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12"/><path d="M9.5 14.5h.01M14.5 14.5h.01"/><path d="m8 21 2-4M16 21l-2-4"/></svg>` },
   { k:'bridges', label:'Low bridges', icon:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-7"/><path d="M21 18v-7"/><path d="M3 13c3-4 15-4 18 0"/><path d="M2 18h20"/></svg>` },
   { k:'inc', label:'Incidents', icon:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20Z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>` },
   { k:'sw', label:'Street works', icon:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4h-3L6 20h12z"/><path d="M9.2 10h5.6M7.9 15h8.2"/><path d="M4 20h16"/></svg>` },

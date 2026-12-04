@@ -23,6 +23,7 @@ const F = (k, ok) => { console.log((ok ? 'PASS' : 'FAIL') + '  ' + k); ok ? pass
 const json = p => JSON.parse(readFileSync(join(ROOT, 'data/api', p), 'utf8'));
 
 /* a real location for each dataset, so zoomed-in views have something to show */
+const station = json('stations.json').stations.find(s => s.name === 'Stratford');
 const bridge = json('bridges.json').bridges.find(b => Number.isFinite(b.lat) && Number.isFinite(b.lng));
 const troPoint = json('dtro.json').orders.flatMap(o => (o.provisions ?? []).flatMap(p => (p.places ?? []).filter(pl => pl.type !== 'diversionRoute' && pl.coords?.length).map(pl => pl.coords[0])))[0];
 const sw = (() => {
@@ -133,7 +134,7 @@ const inView = n => Number((/^([\d,]+)/.exec(n.replace(/^.*?(\d[\d,]*) (?:height
 {
   const { ctx, page } = await openMap({ width: 1280, height: 800 });
   const labels = await page.$$eval('#nmLayers [data-lyr]', bs => bs.map(b => b.getAttribute('aria-label')));
-  F(`the Layers tab has all seven layers plus the catchment pin (${labels.join(', ')})`, labels.length === 8 && labels.includes('Catchment pin') && ['Garages', 'Stops', 'Live buses', 'Low bridges', 'Incidents', 'Street works', 'Traffic orders'].every(l => labels.includes(l)));
+  F(`the Layers tab has all eight layers plus the catchment pin (${labels.join(', ')})`, labels.length === 9 && labels.includes('Catchment pin') && ['Stations', 'Garages', 'Stops', 'Live buses', 'Low bridges', 'Incidents', 'Street works', 'Traffic orders'].every(l => labels.includes(l)));
   F('with no routes narrowed, Live buses and Stops are gated', (await btn(page, 'live')).gated && (await btn(page, 'stops')).gated);
   F('with no routes narrowed, the other layers are available', !(await btn(page, 'bridges')).gated && !(await btn(page, 'inc')).gated && !(await btn(page, 'sw')).gated && !(await btn(page, 'tro')).gated);
   const fetchedBefore = requests.filter(r => /bridges|accidents|streetworks|dtro|route-stops/.test(r.data ?? '')).length;
@@ -143,6 +144,18 @@ const inView = n => Number((/^([\d,]+)/.exec(n.replace(/^.*?(\d[\d,]*) (?:height
   F('clicking gated Live buses explains why and does not poll', /1 to 3 routes/.test(await note(page, 'hint')) && !(await btn(page, 'live')).on && requests.filter(r => r.line).length === 0);
 
   /* ── 2 · network mode: dense layers are gated by zoom ─────────────────── */
+  const STN = 'l.options?.icon?.options?.html?.includes("stn-ring")';
+  await zoom(page, 10); await page.waitForTimeout(400);
+  await click(page, 'stations'); await settled(page, 'stations');
+  F('Stations zoomed out asks you to zoom in', /Zoom in to see stations/.test(await note(page, 'stations')) && (await count(page, STN)) === 0);
+  await view(page, station.lat, station.lng, 14); await page.waitForTimeout(700);
+  const ns = await count(page, STN);
+  F(`zoomed in on Stratford, stations are drawn (${ns}) with a mode legend`, ns >= 1 && ns <= 500 && /stations? in view/.test(await note(page, 'stations')) && /Underground/.test(await note(page, 'stations')));
+  const tip = await page.evaluate(() => { const map = window.__maps.filter(m => document.body.contains(m.getContainer())).pop(); let hit = null; map.eachLayer(l => { if(l.getTooltip?.()?.getContent?.() === 'Stratford') hit = l; }); hit?.openPopup(); return document.querySelector('.leaflet-popup-content')?.textContent ?? ''; });
+  F('a station popup names the station, its modes and its lines', /Stratford/.test(tip) && /Elizabeth line/.test(tip) && /Jubilee/.test(tip));
+  await click(page, 'stations');
+  F('switching Stations off clears them and their note', (await count(page, STN)) === 0 && (await note(page, 'stations')) === '');
+  await zoom(page, 10); await page.waitForTimeout(400);
   await click(page, 'bridges');
   F('Low bridges at the starting zoom asks you to zoom in', /Zoom in/.test(await note(page, 'bridges')) && (await count(page, 'l.options?.icon?.options?.html?.includes("rotate(45deg)")')) === 0);
   await view(page, bridge.lat, bridge.lng, 14); await page.waitForTimeout(700);
@@ -239,6 +252,9 @@ const inView = n => Number((/^([\d,]+)/.exec(n.replace(/^.*?(\d[\d,]*) (?:height
   await page.click('#nmReset'); await page.waitForTimeout(600);
   await addRoutes(page, '25'); await page.clock.runFor(400);
   await click(page, 'bridges'); await click(page, 'inc'); await page.waitForTimeout(800);
+  await click(page, 'stations'); await settled(page, 'stations');
+  F('focused: Stations counts those near the route', /stations? within 400 m/.test(await note(page, 'stations')) && (await count(page, 'l.options?.icon?.options?.html?.includes("stn-ring")')) >= 5);
+  await click(page, 'stations');
   F('focused: Low bridges counts those near the route', /low bridges? within 300 m/.test(await note(page, 'bridges')));
   F('focused: Incidents counts the collisions near the route', /within 150 m/.test(await note(page, 'inc')) && /collision/.test(await note(page, 'inc')));
   await click(page, 'sw'); await click(page, 'tro'); await settled(page, 'sw'); await settled(page, 'tro');
@@ -257,7 +273,7 @@ for(const [name, vp] of [['phone', { width: 390, height: 844 }], ['small phone',
     const bs = [...document.querySelectorAll('#nmLayers [data-lyr]')].map(b => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height, inPanel: r.left >= panel.left - 1 && r.right <= panel.right + 1 }; });
     return { panelInside: panel.left >= -1 && panel.right <= innerWidth + 1 && panel.bottom <= wrap.bottom + 1, scrollsX: document.documentElement.scrollWidth > innerWidth + 1, buttons: bs };
   });
-  F(`${name} (${vp.width}px): the layer rows are all inside the panel and big enough to tap`, m.buttons.length === 8 && m.buttons.every(b => b.inPanel && b.w >= 30 && b.h >= 30));
+  F(`${name} (${vp.width}px): the layer rows are all inside the panel and big enough to tap`, m.buttons.length === 9 && m.buttons.every(b => b.inPanel && b.w >= 30 && b.h >= 30));
   F(`${name}: the panel fits the screen and nothing scrolls sideways`, m.panelInside && !m.scrollsX);
   await ctx.close();
 }

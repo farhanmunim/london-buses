@@ -38,6 +38,7 @@ export const DATASETS = [
   { name: 'scheduled-mileage', file: 'api/scheduled-mileage.json', summary: 'Estimated scheduled kilometres and trips per route and day type.', attr: ['tfl', 'os'] },
   { name: 'crowding', file: 'api/crowding.json', summary: 'Busiest-point crowding band per route (TfL BUSTO snapshot).', attr: ['tfl'] },
   { name: 'crowding-profile', file: 'api/crowding-profile.json', summary: 'Crowding profile along each route.', attr: ['tfl'] },
+  { name: 'stations', file: 'api/stations.json', summary: 'Rail stations across the bus network: Underground, Overground, Elizabeth line, DLR, tram and National Rail, with the TfL lines that call.', attr: ['tfl'] },
   { name: 'bridges', file: 'api/bridges.json', summary: 'Low-bridge height restrictions.', attr: ['tfl', 'datastore', 'osm'] },
   { name: 'accidents', file: 'api/accidents.json', summary: 'Bus/coach-involved road collisions (DfT STATS19).', attr: ['dft', 'ogl'] },
   { name: 'cpi-cpa', file: 'api/cpi-cpa.json', summary: 'ONS CPI index and derived contract price-adjustment (CPA) rates.', attr: ['ons', 'ogl'] },
