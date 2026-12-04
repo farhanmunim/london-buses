@@ -6,7 +6,7 @@ Data is fetched and committed by scheduled GitHub Actions; see README.md for the
 
 ## Layout
 - `index.html`, `js/app/` — main app (views, map, core)
-- `intelligence.html`, `js/intelligence/` — operator-intelligence prototype
+- `v2.html`, `js/intelligence/` — operator-intelligence prototype, served at `/v2`
 - `scripts/` — data fetchers and builders (`npm run <name>`, see package.json)
 - `functions/api/` — the two server endpoints (live vehicles, street works)
 - `tests/verify-*.mjs` — Playwright suites, run with `npm test` (first time: `npm run test:fixtures`)

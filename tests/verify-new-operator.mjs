@@ -8,7 +8,7 @@ import { extname, join } from 'path';
 const ROOT = new URL('..', import.meta.url).pathname, FIX = ROOT + 'tests/fixtures/';
 const srv = createServer((req, res) => {
   try{
-    let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if(u === '/intelligence') u = '/intelligence.html'; if(u.endsWith('/')) u += 'index.html';
+    let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if(u === '/v2') u = '/v2.html'; if(u.endsWith('/')) u += 'index.html';
     res.writeHead(200, { 'content-type': { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.geojson':'application/json', '.svg':'image/svg+xml' }[extname(u)] ?? 'application/octet-stream' });
     res.end(readFileSync(join(ROOT, u)));
   }catch{ res.writeHead(404); res.end(); }
@@ -60,7 +60,7 @@ const text = (page, sel = '#main') => page.locator(sel).first().innerText().then
   ({ ctx, page } = await open('#/tender'));
   F('the tender table flags the new operator once', await page.locator('#tBody .newpill').count() >= 3 && await page.locator('#tBody tr:has(.newpill)').evaluateAll(rs => rs.every(r => /Go Bus/.test(r.textContent))));
   await ctx.close();
-  ({ ctx, page } = await open('intelligence#op=Go-Ahead%20London'));
+  ({ ctx, page } = await open('v2#op=Go-Ahead%20London'));
   await page.waitForSelector('#routes tbody tr', { timeout: 30000 });
   F('Intelligence notes Go Bus as new to the network without adding it to the operator list', /Go Bus.*new to the network/.test(await text(page, '#market')) && await page.evaluate(() => document.querySelectorAll('#opMenu button').length) === 9);
   F('zero page errors (incoming)', page.errors.length === 0);
@@ -87,7 +87,7 @@ const text = (page, sel = '#main') => page.locator(sel).first().innerText().then
   F('the map filters offer Go Bus', /Go Bus/.test(await text(page, '#nmPop')));
   F('zero page errors (running, main site)', page.errors.length === 0);
   await ctx.close();
-  ({ ctx, page } = await open('intelligence#op=Go-Ahead%20London', { running: true }));
+  ({ ctx, page } = await open('v2#op=Go-Ahead%20London', { running: true }));
   await page.waitForSelector('#routes tbody tr', { timeout: 30000 });
   const menu = await page.locator('#opMenu button').evaluateAll(bs => bs.map(b => ({ t: b.textContent.replace(/\s+/g, ' ').trim(), c: getComputedStyle(b.querySelector('.dot')).backgroundColor })));
   const gb = menu.find(m => /^Go Bus/.test(m.t));

@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - "intelligence.html"
+      - "v2.html"
       - "404.html"
       - "site-banner.js"
       - "js/**"

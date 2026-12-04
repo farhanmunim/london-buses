@@ -55,12 +55,12 @@ The site is static files from `main`, plus two endpoints. Either host below work
 **What any host must do**
 
 - **Cloudflare Pages build settings:** build command `node scripts/build-v1.js`, build output directory `/` (the repository root), environment variable `NODE_VERSION=22`. The build generates the public API (`api/v1/`, gitignored, see `docs/api.md`); without it `/api/v1` is a 404 and the site has no data (it reads everything from `/api/v1`). After the first deploy, open `/api/v1/index.json` and `/docs#api` to confirm.
-- Serve the repository root as the site (`index.html`, `intelligence.html`, `404.html`, `js/`, `css/`, `data/`, `archive/`), following `main`.
+- Serve the repository root as the site (`index.html`, `v2.html`, `404.html`, `js/`, `css/`, `data/`, `archive/`), following `main`.
 - Apply the headers in `_headers`: HSTS, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Cache-Control: public, max-age=0, must-revalidate` on HTML, JSON, JS and CSS. Revalidation is not optional: there are no fingerprinted filenames, so it is what keeps returning visitors on the current code.
 - Send `Access-Control-Allow-Origin: *` on `/data/api/*` (the faux-API is public by design).
 - Apply the 301s in `_redirects` (`/v2*` → `/`, `/changelog.html` → `/archive/v1/changelog.html`).
 - Serve `/404.html` for unknown paths.
-- Serve clean URLs the way Cloudflare Pages does: `/intelligence` ⇒ `intelligence.html`. Do **not** add an `/docs → /docs.html` rule on a host that already does this, it loops.
+- Serve clean URLs the way Cloudflare Pages does: `/v2` ⇒ `v2.html`. Do **not** add an `/docs → /docs.html` rule on a host that already does this, it loops.
 - Run `/api/live/vehicles` and `/api/streetworks` from `functions/api/` with the variables in §2. Both are written for the Cloudflare Pages Functions runtime (`onRequestGet` / `onRequestPost` taking `{ request, env }`, plus `caches.default` and `env.ASSETS` in the live proxy). On any other host they need a thin adapter, the logic itself is plain `fetch` and Web Crypto.
 
 **Option A: Cloudflare Pages (how it runs today)**

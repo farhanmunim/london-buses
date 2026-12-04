@@ -1,14 +1,12 @@
 # Cloudflare Pages redirects.
-# v2 was promoted to the site root (2026-09-04); the old /v2 URLs redirect
-# home — hash fragments (#/route/24 etc.) survive redirects client-side, so
-# deep links keep working. The old app is archived under /archive/v1/ and
-# its changelog page follows it.
-/v2 / 301
-/v2/ / 301
+# /v2 is the Operator Intelligence page (v2.html; it lived at /intelligence
+# until 2026-12-04). Before 2026-09-04 /v2 was the main app; v2.html itself
+# forwards those old deep links (/v2#/route/24) to the site root. The original
+# app is archived under /archive/v1/ and its changelog page follows it.
 /v2/index.html / 301
+/intelligence /v2 301
+/intelligence.html /v2 301
 /changelog.html /archive/v1/changelog.html 301
-/v3 /intelligence 301
-/v3.html /intelligence 301
 /developers /docs#api 301
 /developers.html /docs#api 301
 /archive/docs /docs 301

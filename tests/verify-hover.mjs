@@ -7,7 +7,7 @@ import { extname, join } from 'path';
 const ROOT = new URL('..', import.meta.url).pathname, FIX = ROOT + 'tests/fixtures/';
 const srv = createServer((req, res) => {
   try{
-    let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if(u === '/intelligence') u = '/intelligence.html'; if(u.endsWith('/')) u += 'index.html';
+    let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if(u === '/v2') u = '/v2.html'; if(u.endsWith('/')) u += 'index.html';
     res.writeHead(200, { 'content-type': { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.geojson':'application/json', '.svg':'image/svg+xml' }[extname(u)] ?? 'application/octet-stream' });
     res.end(readFileSync(join(ROOT, u)));
   }catch{ res.writeHead(404); res.end(); }
@@ -135,7 +135,7 @@ for(const [h, sel, label] of [['#/operators', '.opcard', 'operator card'], ['#/g
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); page.errs = [];
   page.on('pageerror', e => page.errs.push(e.message));
   await page.route(/googletagmanager|mochi|basemaps|openfreemap|tiles|fonts\./, r => r.abort());
-  await page.goto('http://127.0.0.1:8973/intelligence#op=Go-Ahead%20London', { waitUntil: 'load' });
+  await page.goto('http://127.0.0.1:8973/v2#op=Go-Ahead%20London', { waitUntil: 'load' });
   await page.waitForSelector('#routes tbody tr', { timeout: 30000 }); await page.waitForTimeout(700);
   await hovers(page, '.rail a.nav:not(.on)', 'Intelligence rail link');
   await hovers(page, '.top .btn', 'Intelligence header button');
