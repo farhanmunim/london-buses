@@ -13,7 +13,7 @@ const srv = createServer((req, res) => {             // serves like Pages: files
   let f = join(ROOT, u.endsWith('/') ? u + 'index.html' : u), code = 200;
   if(!(existsSync(f) && statSync(f).isFile())){
     const hit = REWRITE.find(([from]) => from.endsWith('/*') ? u.startsWith(from.slice(0, -1)) : u === from);
-    if(hit) f = join(ROOT, hit[1]); else { f = join(ROOT, '404.html'); code = 404; }
+    if(hit) f = join(ROOT, hit[1].endsWith('/') ? hit[1] + 'index.html' : hit[1]); else { f = join(ROOT, '404.html'); code = 404; }
   }
   res.writeHead(code, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' }); res.end(readFileSync(f));
 }).listen(PORT);
