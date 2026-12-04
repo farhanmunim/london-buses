@@ -113,7 +113,7 @@ const inView = n => Number((/^([\d,]+)/.exec(n.replace(/^.*?(\d[\d,]*) (?:height
   await addRoutes(page, '25');
   const faded0 = await count(page, 'l instanceof L.Path && l.feature && l.options.opacity < 0.3'), bright0 = await count(page, 'l instanceof L.Path && l.feature && l.options.opacity > 0.5');
   F(`searching a route shows the Routes control on "Selected routes" and draws only that route (${bright0} lines, ${faded0} faded)`, !(await page.evaluate(() => document.getElementById('nmRouteScope').hidden)) && (await page.evaluate(() => document.querySelector('#nmRouteScope [data-rs="sel"]').classList.contains('on'))) && faded0 === 0 && bright0 >= 1 && bright0 <= 6);
-  await tab(page, 'routes'); await page.click('#nmRouteScope [data-rs="all"]'); await page.waitForTimeout(400);
+  await tab(page, 'layers'); await page.click('#nmRouteScope [data-rs="all"]'); await page.waitForTimeout(400);
   const faded1 = await count(page, 'l instanceof L.Path && l.feature && l.options.opacity < 0.3');
   F(`"All routes" fades the rest of the network in behind the searched route (${faded1} faded lines)`, faded1 > 200);
   F('the export follows the selection: "Export 1 route", with an All routes alternative', (await page.textContent('#nmExport')).trim() === 'Export 1 route' && !(await page.evaluate(() => document.getElementById('nmExportAll').hidden)));
@@ -124,7 +124,7 @@ const inView = n => Number((/^([\d,]+)/.exec(n.replace(/^.*?(\d[\d,]*) (?:height
   F('with nothing narrowed the button is plain "Export CSV" and the All routes button is gone', (await page.textContent('#nmExport')).trim() === 'Export CSV' && (await page.evaluate(() => document.getElementById('nmExportAll').hidden)));
   await tab(page, 'routes'); await page.click('#nmFilters'); await page.click('#nmPop .chip[data-f="type"][data-v="night"]'); await page.waitForTimeout(400);
   F('a filter shows the control on "Selected routes" by default', !(await page.evaluate(() => document.getElementById('nmRouteScope').hidden)) && (await page.evaluate(() => document.querySelector('#nmRouteScope [data-rs="sel"]').classList.contains('on'))));
-  await tab(page, 'routes'); await page.click('#nmRouteScope [data-rs="all"]'); await page.waitForTimeout(400);
+  await tab(page, 'layers'); await page.click('#nmRouteScope [data-rs="all"]'); await page.waitForTimeout(400);
   F('"All routes" behind a filter fades the rest of the network in', (await count(page, 'l instanceof L.Path && l.feature && l.options.opacity < 0.3')) > 200);
   await ctx.close();
 }

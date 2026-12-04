@@ -49,8 +49,11 @@ main.fullbleed{max-width:none;display:flex;flex-direction:column;padding:0}
 .nm-lrow .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
 .nm-lrow.on .sw{background:var(--acc)}.nm-lrow.on .sw::after{left:14px}
 .nm-lrow.is-gated{opacity:.55;cursor:not-allowed}
+.nm-lrow.nm-lstatic{cursor:default;border-bottom:0;padding-bottom:4px}
+.nm-lstatic .ico{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+#nmRouteScope.nm-gsub{border-bottom:1px solid var(--bd);margin-left:0;padding:2px 0 10px 36px}
 .nm-lrow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
-@media(hover:hover){.nm-lrow:not(.is-gated):hover{background:var(--bg)}}
+@media(hover:hover){.nm-lrow:not(.is-gated):not(.nm-lstatic):hover{background:var(--bg)}}
 /* tabs */
 .nm-tabs{display:flex;border-bottom:1px solid var(--bd)}
 .nm-tabs [data-tab]{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 0 8px;font-size:12.5px;line-height:16px;font-weight:600;color:var(--mu);position:relative;cursor:pointer}

@@ -19,6 +19,7 @@ const netmapState = {
 };
 const FOCUS_COLORS = ['#2563eb','#c2410c','#199e70','#7c3aed','#a16207','#be185d','#15803d','#86198f'];
 const fmtKm = m => m >= 1000 ? `${(m / 1000).toFixed(m % 1000 ? 2 : 0).replace(/\.?0+$/, '')} km` : `${m} m`;
+const ROUTE_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 3-3v-1a3 3 0 0 0-3-3h-2a3 3 0 0 1-3-3 3 3 0 0 1 3-3h5" transform="translate(0 1)"/></svg>`;
 const PIN_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>`;
 export async function renderNetworkMap(){
   const tok = state.navToken;
@@ -46,7 +47,6 @@ export async function renderNetworkMap(){
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
               Filters<span id="nmFBadge" class="nm-badge" hidden></span>
             </button>
-            <div class="nm-gscope" id="nmRouteScope" hidden><div class="seg" role="group" aria-label="Which route lines to draw"><button type="button" data-rs="sel">Selected</button><button type="button" data-rs="all">All routes</button></div></div>
           </div>
           <div class="nm-filters" id="nmPop" hidden></div>
           <div class="nm-pinbox" id="nmPin" hidden>
@@ -61,7 +61,7 @@ export async function renderNetworkMap(){
           <div class="nm-empty" id="nmEmpty">Search a route, pick a filter, or tap a line on the map. Layers and the catchment pin are under <b>Layers</b>.</div>
         </div>
         <div class="nm-pane" data-pane="layers" role="tabpanel" hidden>
-          <div class="nm-llist" id="nmLayers" role="group" aria-label="Map layers">${[...LAYER_UI, { k:'pin', label:'Catchment pin', icon:PIN_ICON }].map(l => `<button type="button" class="nm-lrow" data-lyr="${l.k}" title="${l.label}" aria-label="${l.label}" aria-pressed="false"><span class="ico">${l.icon}</span><span class="t"><b>${l.label}</b><small data-note="${l.k}"></small></span><span class="sw" aria-hidden="true"></span></button>${l.k === 'garages' ? `<div class="nm-gscope nm-gsub" id="nmGarScope" hidden><span class="nm-lbl">Show</span><div class="seg" role="group" aria-label="Which garages to show"><button type="button" data-gs="route">Selected routes’</button><button type="button" data-gs="all">All garages</button></div></div>` : ''}`).join('')}</div>
+          <div class="nm-llist" id="nmLayers" role="group" aria-label="Map layers"><div class="nm-lrow nm-lstatic" id="nmRouteRow" hidden><span class="ico">${ROUTE_ICON}</span><span class="t"><b>Route lines</b><small id="nmRouteNote"></small></span></div><div class="nm-gscope nm-gsub" id="nmRouteScope" hidden><span class="nm-lbl">Show</span><div class="seg" role="group" aria-label="Which route lines to draw"><button type="button" data-rs="sel">Selected</button><button type="button" data-rs="all">All routes</button></div></div>${[...LAYER_UI, { k:'pin', label:'Catchment pin', icon:PIN_ICON }].map(l => `<button type="button" class="nm-lrow" data-lyr="${l.k}" title="${l.label}" aria-label="${l.label}" aria-pressed="false"><span class="ico">${l.icon}</span><span class="t"><b>${l.label}</b><small data-note="${l.k}"></small></span><span class="sw" aria-hidden="true"></span></button>${l.k === 'garages' ? `<div class="nm-gscope nm-gsub" id="nmGarScope" hidden><span class="nm-lbl">Show</span><div class="seg" role="group" aria-label="Which garages to show"><button type="button" data-gs="route">Selected routes’</button><button type="button" data-gs="all">All garages</button></div></div>` : ''}`).join('')}</div>
           <div class="nm-lnotes" id="nmLNotes" aria-live="polite" hidden></div>
         </div>
         <div class="nm-pane" data-pane="legend" role="tabpanel" hidden>
@@ -622,6 +622,9 @@ export async function renderNetworkMap(){
   function syncRouteScope(){
     const box = document.getElementById('nmRouteScope'); if(!box) return;
     box.hidden = !narrowingNow();
+    const row = document.getElementById('nmRouteRow'), note = document.getElementById('nmRouteNote');
+    if(row) row.hidden = box.hidden;
+    if(note) note.textContent = routesAll() ? 'All routes, the rest faded' : 'Only the selected routes';
     const cur = routesAll() ? 'all' : 'sel';
     box.querySelectorAll('[data-rs]').forEach(b => { const on = b.dataset.rs === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   }
