@@ -110,9 +110,13 @@ main.fullbleed{max-width:none;display:flex;flex-direction:column;padding:0}
 .netmap-card .close,.netmap-card .go{width:24px;height:24px;display:grid;place-items:center;color:var(--mu);border-radius:50%;text-decoration:none;font-size:16px;font-weight:600;line-height:1}
 .netmap-card .close:hover,.netmap-card .go:hover{color:var(--tx);background:var(--bg)}
 .netmap-card .go{order:3}.netmap-card .close{order:4}
-.netmap-card .facts{order:5;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--bd);font-size:11.5px;color:var(--tx2)}
-.netmap-card .facts b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
-.netmap-card .facts a{margin-left:auto;color:var(--acc);font-weight:600;text-decoration:none}
+.netmap-card.full{padding:10px 10px 10px 12px;gap:0 10px}
+.netmap-card .facts{order:5;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--bd)}
+.netmap-card .facts div{min-width:0}
+.netmap-card .facts dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);margin-bottom:1px}
+.netmap-card .facts dd{margin:0;font-size:12.5px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.netmap-card .open{order:6;grid-column:1/-1;margin-top:10px;padding:7px 0;text-align:center;border:1px solid var(--bd);border-radius:8px;color:var(--acc);font-weight:600;font-size:12px;text-decoration:none}
+.netmap-card .open:hover{background:var(--bg);color:var(--tx)}
 .nm-foot{display:flex;align-items:center;gap:8px;padding:9px 13px;border-top:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--tx2)}
 .nm-foot #nmCount{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nm-foot .reset{margin-left:auto;color:var(--acc);font-weight:600;font-size:12px}
