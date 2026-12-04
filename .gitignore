@@ -64,3 +64,8 @@ _tmp_*
 
 # ── Generated public API (scripts/build-v1.js) — built on every deploy, never committed ──
 /api/v1/
+
+# ── /v3 app (app/) — built on every deploy by scripts/build-v1.js, never committed ──
+/v3/
+/app/public/data/
+/app/public/manifest.json

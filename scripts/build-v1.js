@@ -177,3 +177,11 @@ write('openapi.json', {
 files++;
 
 console.log(`api/v1: ${files} files (${DATASETS.length} datasets, ${ids.length} route slices, ${geo} geometries)`);
+
+/* ── /v3 ─────────────────────────────────────────────────────────────────── */
+/* The redesigned app is built here too, so the one deploy command covers it. It needs the
+   devDependencies (Vite); if they are missing the rest of the site still deploys and this says so. */
+if(!process.argv.includes('--no-v3')){
+  try{ await (await import('./build-v3.js')).buildV3(); }
+  catch(e){ console.error(`\n!! /v3 was NOT built: ${e?.message ?? e}\n!! The rest of the site is unaffected. Run "npm install" and "npm run build-v3" to see the full error.\n`); }
+}

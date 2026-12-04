@@ -32,6 +32,9 @@
     "fetch-line-status": "node scripts/fetch-line-status.js",
     "build-api": "node scripts/build-api.js",
     "build-v1": "node scripts/build-v1.js",
+    "build-v3": "node scripts/build-v3.js",
+    "dev-v3": "node scripts/build-v3-data.js && vite app",
+    "typecheck-v3": "tsc -p app --noEmit",
     "fetch-cpi": "node scripts/fetch-cpi.js",
     "fetch-fandom-tenders": "node scripts/fetch-fandom-tenders.js",
     "fetch-lots-tenders": "node scripts/fetch-lots-tenders.js",
@@ -46,9 +49,17 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@preact/signals": "^2.11.4",
     "adm-zip": "^0.5.16",
     "fast-xml-parser": "^4.5.3",
+    "maplibre-gl": "^6.20.0",
     "pdfjs-dist": "^4.7.76",
-    "playwright-core": "^1.49.0"
+    "playwright-core": "^1.49.0",
+    "preact": "^11.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6"
   }
 }

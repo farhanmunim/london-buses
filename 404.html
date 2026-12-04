@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page not found · londonbuses.org</title>
     <meta name="robots" content="noindex" />
+    <script>
+      /* /v3 is a single-page app with real paths. If a deep link reaches this page (a path _redirects does not
+         list), hand it to the app, which shows its own not-found view when the path means nothing. */
+      if (/^\/v3\/./.test(location.pathname)) location.replace("/v3/?p=" + encodeURIComponent(location.pathname.slice(3) + location.search));
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

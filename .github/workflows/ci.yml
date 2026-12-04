@@ -9,6 +9,7 @@ on:
     paths:
       - "index.html"
       - "v2.html"
+      - "app/**"
       - "404.html"
       - "site-banner.js"
       - "js/**"
