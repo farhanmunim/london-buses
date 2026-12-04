@@ -1,4 +1,4 @@
-/* /intelligence — the operator-intelligence concept page, driven in a real browser
+/* /v2 — the operator-intelligence concept page, driven in a real browser
    against the committed data (no mocks needed: it only reads data/api/*.json).
    Run: node tests/verify-intelligence.mjs */
 import { chromium } from 'playwright-core';
@@ -8,7 +8,7 @@ import { extname, join } from 'path';
 const ROOT = new URL('..', import.meta.url).pathname;
 const srv = createServer((req, res) => {
   try{
-    let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if(u === '/intelligence') u = '/intelligence.html'; if(u.endsWith('/')) u += 'index.html';
+    let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if(u === '/v2') u = '/v2.html'; if(u.endsWith('/')) u += 'index.html';
     res.writeHead(200, { 'content-type': { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.geojson':'application/json', '.svg':'image/svg+xml' }[extname(u)] ?? 'application/octet-stream' });
     res.end(readFileSync(join(ROOT, u)));
   }catch(e){ res.writeHead(404); res.end('nf'); }
@@ -35,7 +35,7 @@ async function open(w = 1440, h = 900, hash = ''){
     return r.abort();
   });
   await page.route(/cartocdn|openstreetmap\.org|googletagmanager|api\.tfl\.gov\.uk|atlas\.farhan\.app|mochi|openfreemap/, r => r.abort());
-  await page.goto('http://127.0.0.1:8961/intelligence' + hash, { waitUntil:'load' });
+  await page.goto('http://127.0.0.1:8961/v2' + hash, { waitUntil:'load' });
   await page.waitForSelector('#routes tbody tr', { timeout:30000 });
   await page.waitForTimeout(400);
   return { ctx, page, errors, hosts };
@@ -296,6 +296,13 @@ const dw = await page.evaluate(() => Math.round(document.getElementById('drawer'
 F(`mobile: the route brief fills the screen (${dw}px)`, dw >= 388);
 F('zero page errors (mobile)', errors.length === 0);
 await ctx.close();
+{ /* /v2 was the main app until September 2026: its old deep links must still land on the site root */
+  const c2 = await browser.newContext(); const p2 = await c2.newPage();
+  await p2.goto('http://127.0.0.1:8961/v2#/route/24', { waitUntil:'load' }); await p2.waitForTimeout(500);
+  const u2 = new URL(p2.url());
+  F(`an old /v2#/route/24 link is forwarded to the site root (${u2.pathname}${u2.hash})`, u2.pathname === '/' && u2.hash === '#/route/24');
+  await c2.close();
+}
 
 console.log(`\n${pass}/${pass + fail} intelligence checks passed`);
 await browser.close(); srv.close();

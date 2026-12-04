@@ -1,4 +1,4 @@
-/* Operator Intelligence — the /intelligence page (formerly the "v3" concept). Entry point: loads the data, then renders.
+/* Operator Intelligence — the /v2 page (formerly /intelligence, and before that the "v3" concept). Entry point: loads the data, then renders.
    One idea: every route is the same compact "brief" (shape · PVR · fleet · £/mile · operated % · contract runway ·
    next tender) whether it is a table row or the detail drawer, and operator KPIs are the roll-up of those same
    fields, so the numbers always agree. All data is this project's own static JSON (data/api/*.json); route shapes
@@ -45,6 +45,6 @@ import './ui/events.js';
     if(orig) openRoute(orig, false); else syncHash();
   }catch(e){
     console.error(e);
-    $('#app').innerHTML = `<div class="err"><b>Couldn't load the operator data.</b><br>${esc(e.message)}<br><a href="/intelligence">Reload</a></div>`;
+    $('#app').innerHTML = `<div class="err"><b>Couldn't load the operator data.</b><br>${esc(e.message)}<br><a href="/v2">Reload</a></div>`;
   }
 })();
