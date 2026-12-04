@@ -68,7 +68,7 @@ export async function renderNetworkMap(){
           <div class="nm-colour"><span class="nm-lbl">Colour by</span><div class="seg"><button data-cb="operator" class="${netmapState.colorBy==='operator'?'on':''}">Operator</button><button data-cb="type" class="${netmapState.colorBy==='type'?'on':''}">Type</button></div></div>
           <div class="nm-legend" id="nmLegend"></div>
         </div>
-        <div class="nm-foot"><span id="nmCount">Loading network…</span><button class="reset" id="nmExport" style="margin-left:auto" title="Every route with its full record">Export CSV</button><button class="reset" id="nmExportAll" style="margin-left:0" title="Every route, ignoring the search, filters and pin" hidden>All routes</button><button class="reset" id="nmReset" style="margin-left:0" hidden>Reset all</button></div>
+        <div class="nm-foot"><span id="nmCount">Loading network…</span><button class="reset" id="nmExport" style="margin-left:auto" title="Every route with its full record">Export CSV</button><button class="reset" id="nmExportAll" style="margin-left:0" title="Every route, ignoring the search, filters and pin" hidden>Export all</button><button class="reset" id="nmReset" style="margin-left:0" hidden>Reset all</button></div>
       </div>
     </div>`;
 
@@ -259,7 +259,7 @@ export async function renderNetworkMap(){
     // Export follows the view: the searched / filtered / pinned routes when there are any, else everything.
     const narrowed = st.pills.length || filtered, exp = document.getElementById('nmExport'), expAll = document.getElementById('nmExportAll');
     if(exp){ const n = narrowed ? (st.pills.length ? st.pills.length : vis.size) : allNames.size; exp.textContent = narrowed ? `Export ${n} route${n === 1 ? '' : 's'}` : 'Export CSV'; exp.title = narrowed ? 'The routes currently selected, with their full record' : 'Every route with its full record'; }
-    if(expAll) expAll.hidden = !narrowed;
+    if(expAll){ expAll.hidden = !narrowed; expAll.title = `All ${allNames.size} routes, ignoring the search, filters and pin`; }
     // Compare bar: from the second selected route.
     const bar = document.getElementById('nmCmpBar'), cmp = document.getElementById('nmCompare'), cmpT = document.getElementById('nmCmpTxt');
     if(bar){ bar.hidden = st.pills.length < 2; if(cmpT) cmpT.innerHTML = `<b>${nOf(st.pills.length, 'route')}</b> selected`; }
