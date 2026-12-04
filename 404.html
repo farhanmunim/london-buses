@@ -26,9 +26,7 @@
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem("app-theme");
-          var theme = stored || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.setAttribute("data-theme", "light");
         } catch (_) {}
       })();
     </script>

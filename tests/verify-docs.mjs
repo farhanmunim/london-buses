@@ -52,6 +52,7 @@ for (const scheme of ['light', 'dark']) {
     F('_redirects: /docs is served (not redirected away); old URLs point here', !/^\/docs(\.html)?\s+\/\s/m.test(redirects) && /^\/developers\s+\/docs#api/m.test(redirects) && /^\/archive\/docs\/?\s+\/docs/m.test(redirects));
     F('sitemap lists /docs', /londonbuses\.org\/docs</.test(readFileSync(join(ROOT, 'sitemap.xml'), 'utf8')));
   }
+  F(`${scheme}: page renders in light mode`, await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'light');
   F(`${scheme}: no page errors and no failed requests`, errors.length === 0 && bad.length === 0, [...errors, ...bad].join('; '));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   F(`${scheme}: no horizontal page overflow at 1100px`, overflow <= 1, String(overflow));

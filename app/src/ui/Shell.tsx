@@ -1,4 +1,4 @@
-/* The frame around every view: sidebar, top bar with the scope switcher, theme, palette trigger. */
+/* The frame around every view: sidebar, top bar with the scope switcher, palette trigger. */
 import { signal } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -12,10 +12,8 @@ import { paletteOpen } from './Palette';
 const store = (k: string, v?: string) => { try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch{ /* private mode */ } return null; };
 const collapsed = signal(store('lb3-side') === '1');
 const navOpen = signal(false);
-const theme = signal<string>(document.documentElement.dataset.theme ?? '');
-const isDark = () => theme.value ? theme.value === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-export const darkNow = () => isDark();
-function toggleTheme(){ const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; theme.value = t; store('lb3-theme', t); }
+/* Light mode only for now (app/index.html stamps data-theme). The map still asks, so the dark basemap comes back with the toggle. */
+export const darkNow = () => document.documentElement.dataset.theme === 'dark';
 
 function Sidebar() {
   const here = path.value;
@@ -33,7 +31,6 @@ function Sidebar() {
     <div class="side-foot">
       <button type="button" class="btn ghost icon collapse-btn" aria-label={collapsed.value ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed.value ? 'Expand sidebar' : 'Collapse sidebar'}
         onClick={() => { collapsed.value = !collapsed.value; store('lb3-side', collapsed.value ? '1' : '0'); }}><Icon name="side" /></button>
-      <button type="button" class="btn ghost icon" aria-label="Switch theme" title="Switch theme" onClick={toggleTheme}><Icon name={isDark() ? 'sun' : 'moon'} /></button>
     </div>
   </aside>;
 }

@@ -98,7 +98,6 @@ async function hovers(page, sel, label){
 {
   const { ctx, page } = await open('#/');
   await hovers(page, '.nav-desktop a:not(.on)', 'desktop nav link');
-  await hovers(page, '#themeBtn', 'theme button');
   await hovers(page, 'header a[data-nav="about"]', 'header About button');
   await hovers(page, '.rrow', 'route row');
   await hovers(page, '.chip:not(.on)', 'filter chip');

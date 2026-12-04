@@ -20,12 +20,9 @@ gtag('config', 'G-J5GKHJN7K6');
 </script>
 <link rel="stylesheet" href="/css/docs.css" />
 <script>
-/* Same theme boot as the app: stored choice wins, else system preference. */
-(function(){
-  let t = null; try { t = localStorage.getItem('v2-theme'); } catch(e){}
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t);
-})();
+/* Light mode only for now: no toggle, and the system preference and any stored choice are ignored.
+   The dark styles are still in the CSS, so restoring the toggle is a matter of stamping 'dark' here. */
+document.documentElement.setAttribute('data-theme', 'light');
 </script>
 </head>
 <body>

@@ -32,7 +32,7 @@ const MOCK_STYLE = { version:8, glyphs:'https://tiles.openfreemap.org/fonts/{fon
            { id:'lbl', type:'symbol', source:'s', filter:['==','$type','Point'], layout:{ 'text-field':'Test', 'text-font':['Noto Sans Regular'] } } ] };
 
 async function scenario(name, { dark=false, style='ok', lib='ok', webgl=true, hash='#/route/25', after=null } = {}){
-  const ctx = await browser.newContext({ viewport:{ width:1100, height:800 } });
+  const ctx = await browser.newContext({ viewport:{ width:1100, height:800 }, colorScheme: dark ? 'dark' : 'light' });
   const page = await ctx.newPage();
   const errors = [], seen = { carto:0, style:0, lib:0 };
   page.on('pageerror', e => errors.push(String(e.message)));
@@ -71,7 +71,7 @@ async function scenario(name, { dark=false, style='ok', lib='ok', webgl=true, ha
   await page.goto('http://127.0.0.1:8931/' + hash, { waitUntil:'load' });
   const kind = async () => page.evaluate(() => document.querySelector('.leaflet-container')?.dataset.basemap ?? null);
   // settle: vector resolves to 'vector', fallbacks to 'carto' (up to the 12 s load timeout + margin)
-  const want = (dark || style === 'fail' || lib === 'blocked' || !webgl) ? 'carto' : 'vector';
+  const want = (style === 'fail' || lib === 'blocked' || !webgl) ? 'carto' : 'vector';
   await page.waitForFunction(w => document.querySelector('.leaflet-container')?.dataset.basemap === w, want, { timeout:20000 }).catch(() => {});
   await page.waitForTimeout(600);
   const got = await kind();
@@ -111,13 +111,11 @@ async function scenario(name, { dark=false, style='ok', lib='ok', webgl=true, ha
   F('light: route lines still drawn by Leaflet', r.info.routes > 0);
   F('light: zero page errors', r.errors.length === 0); if(r.errors.length) console.log(r.errors); }
 
-// B. dark → CARTO dark tiles, vector library never needed
+// B. light mode only: a dark system preference and a stored dark choice are both ignored
 { const r = await scenario('dark', { dark:true });
-  F(`dark: basemap is carto (${r.got})`, r.got === 'carto');
-  F('dark: CARTO tiles requested, no GL layers', r.seen.carto > 0 && r.info.glBase === 0);
-  F('dark: CARTO credit shown', /CARTO/.test(r.info.attr));
-  F('dark: vector library not downloaded', r.seen.lib === 0);
-  F('dark: zero page errors', r.errors.length === 0); }
+  F(`dark preference ignored: basemap is vector (${r.got})`, r.got === 'vector');
+  F('dark preference ignored: no CARTO tiles requested', r.seen.carto === 0);
+  F('dark preference ignored: zero page errors', r.errors.length === 0); }
 
 // C. style endpoint fails → falls back to CARTO, GL layers gone
 { const r = await scenario('style-fail', { style:'fail' });
