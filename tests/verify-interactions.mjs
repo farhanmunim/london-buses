@@ -202,10 +202,7 @@ await page.click('text=Export CSV');
 F('cpi: CSV export downloads', !!(await dl2));
 await go('#/about');
 F('about: freshness table populated', (await page.locator('#freshTable tr').count()) >= 7);
-const t0 = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-await page.click('#themeBtn'); await page.waitForTimeout(600);
-F('theme toggle flips', (await page.evaluate(() => document.documentElement.getAttribute('data-theme'))) !== t0);
-await page.click('#themeBtn'); await page.waitForTimeout(400);
+F('light mode only: no theme toggle, page is light', (await page.locator('#themeBtn').count()) === 0 && (await page.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'light');
 
 F('zero page errors across the whole matrix', errors.length === 0);
 if(errors.length) console.log('  errors: ' + [...new Set(errors)].join(' | '));

@@ -8,8 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="canonical" href="https://londonbuses.org/" />
-<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#100f0e" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fafaf9" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="londonbuses.org" />
 <meta property="og:title" content="londonbuses.org, every route, operator and garage" />
@@ -46,12 +45,9 @@ gtag('config', 'G-J5GKHJN7K6', { send_page_view: false });
 <link rel="stylesheet" href="/css/app/map.css" />
 <link rel="stylesheet" href="/css/app/polish.css" />
 <script>
-/* Stamp the theme before first paint, stored choice wins, else system. */
-(function(){
-  let t = null; try { t = localStorage.getItem('v2-theme'); } catch(e){}
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t);
-})();
+/* Light mode only for now: no toggle, and the system preference and any stored choice are ignored.
+   The dark styles are still in the CSS, so restoring the toggle is a matter of stamping 'dark' here. */
+document.documentElement.setAttribute('data-theme', 'light');
 </script>
 </head>
 <body>
@@ -73,9 +69,6 @@ gtag('config', 'G-J5GKHJN7K6', { send_page_view: false });
     </nav>
     <div class="topbar-spacer"></div>
     <div class="net-chip" id="netChip" hidden><span class="dot"></span><span id="netChipText"></span></div>
-    <button id="themeBtn" aria-label="Toggle dark mode" style="display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--mu)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="th-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="th-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg>
-    </button>
     <a href="#/about" data-nav="about" aria-label="About" style="display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--mu)">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
     </a>

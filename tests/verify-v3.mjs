@@ -110,10 +110,9 @@ F('the map library is a separate chunk', assets.some(a => /^maplibre-gl-.*\.js$/
   await page.keyboard.press('Escape'); F('Escape closes the palette', await page.locator('.pal').count() === 0);
 
   /* theme and sidebar */
-  await page.click('button[aria-label="Switch theme"]');
-  const t1 = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.evaluate(() => localStorage.setItem('lb3-theme', 'dark'));
   await page.reload(); await page.waitForSelector('.page h1');
-  F('the theme choice persists', (t1 === 'dark' || t1 === 'light') && await page.evaluate(() => document.documentElement.dataset.theme) === t1);
+  F('light mode only: no theme button, a stored dark choice is ignored', await page.locator('button[aria-label="Switch theme"]').count() === 0 && await page.evaluate(() => document.documentElement.dataset.theme) === 'light');
   await page.click('button[aria-label="Collapse sidebar"]');
   F('the sidebar collapses', await page.evaluate(() => document.querySelector('.side').getBoundingClientRect().width) <= 60);
   F('no page errors across the shell flow', !errors.length, errors.join(' | '));
