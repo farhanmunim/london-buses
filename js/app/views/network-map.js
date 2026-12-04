@@ -310,10 +310,10 @@ export async function renderNetworkMap(){
     else bits.push(`${nOf(vis.size, 'route')} match the filters`);
     if(st.ly.live && liveCount != null) bits.push(liveCount ? `${liveCount} live bus${liveCount === 1 ? '' : 'es'}` : 'no live buses');
     if(st.ly.stops && layerScope().length) bits.push('stops on');
+    // "Showing 1 route" alone repeats the Routes badge and the footer count, so only show the row when it adds something.
+    if(n && bits.length === 1 && !routesAll()){ box.hidden = true; return; }
     txt.textContent = bits.join(' · ');
-    if(n === 1){ act.hidden = false; act.textContent = 'Open route ›'; act.href = '#/route/' + encodeURIComponent(st.pills[0]); act.dataset.tab = ''; }
-    else if(n >= 2){ act.hidden = false; act.textContent = 'Side by side ›'; act.href = '#/side-by-side/' + st.pills.map(encodeURIComponent).join(',') + '?from=map'; act.dataset.tab = ''; }
-    else { act.hidden = true; }
+    act.hidden = true; // the card (1 route) and the side-by-side bar (2+) carry the actions
   }
   /* The hint under Filters shows only when the Routes tab has nothing else to show. */
   function syncEmpty(){ const el = document.getElementById('nmEmpty'); if(el) el.hidden = !!(st.pills.length || filteredNow() || st.pinOn || st.panelOpen); }
@@ -366,13 +366,13 @@ export async function renderNetworkMap(){
     return st.pills.map(p => {
       const m = meta?.[p] ?? {};
       const t = typeInfo.get(p), col = focusColor(p), where = corridor(p);
-      const sub = [m.operator ? shortOp(m.operator) : null, m.garageName ?? null, num(m.pvr) ? `PVR ${m.pvr}` : null].filter(Boolean).map(esc).join(' · ');
+      const sub = [m.operator ? shortOp(m.operator) : null, m.garageName ?? null, !one && num(m.pvr) ? `PVR ${m.pvr}` : null].filter(Boolean).map(esc).join(' · ');
       const facts = one ? [num(m.pvr) ? ['PVR', m.pvr] : null, num(m.lengthKm) ? ['Length', `${m.lengthKm} km`] : null, m.propulsion ? ['Power', title(m.propulsion)] : null, m.contractEnd ? ['Contract to', fmtMonth(m.contractEnd)] : null].filter(Boolean) : [];
       return `<div class="netmap-card ${one ? 'full' : 'compact'}" style="border-left-color:${col}">
         <span class="rnum ${esc(t)}">${esc(p)}</span>
         <div class="t"><b>${esc(where || m.operator || '')}</b><small><i class="nm-dot" style="background:${col}"></i>${where ? sub : [TYPE_LABEL[t], m.garageName].filter(Boolean).map(esc).join(' · ')}</small></div>
         <button class="close" data-rm="${esc(p)}" aria-label="Remove ${esc(p)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        ${one ? `<div class="facts">${facts.map(([k, v]) => `<span>${esc(k)} <b>${esc(String(v))}</b></span>`).join('')}<a href="#/route/${encodeURIComponent(p)}">Open route ›</a></div>` : `<a class="go" href="#/route/${encodeURIComponent(p)}" aria-label="Open route ${esc(p)}" title="Open route ${esc(p)}">›</a>`}
+        ${one ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl><a class="open" href="#/route/${encodeURIComponent(p)}">Open route ›</a>` : `<a class="go" href="#/route/${encodeURIComponent(p)}" aria-label="Open route ${esc(p)}" title="Open route ${esc(p)}">›</a>`}
       </div>`;
     }).join('');
   }
