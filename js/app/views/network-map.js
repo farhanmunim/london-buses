@@ -4,7 +4,7 @@ import { garagePinIcon } from '../core/incoming.js';
 import { addLiveTimer, gone, state } from '../core/nav.js';
 import { main } from '../core/shell.js';
 import { isDark } from '../core/theme.js';
-import { cmpRoute, downloadCsv, esc, nOf, num, opColor, PROPULSION, title, TYPE_LABEL } from '../core/utils.js';
+import { cmpRoute, downloadCsv, esc, nOf, num, opColor, opInitials, PROPULSION, title, TYPE_LABEL } from '../core/utils.js';
 import { bindStopPopup, bridgeDiamond, bridgesLayer, busesLayer, currentStreetworks, garageLocOk, garagePopupHtml, incidentGrave, incidentHeat, LAYER_UI, makeCorridor, makeMap, streetworksLayer, trafficOrdersLayer, troItems } from '../map/layers.js';
 
 /* ════════════════════ NETWORK MAP ════════════════════ */
@@ -366,12 +366,12 @@ export async function renderNetworkMap(){
       const m = meta?.[p] ?? {};
       const t = typeInfo.get(p), col = focusColor(p), where = corridor(p);
       const sub = [m.operator ? shortOp(m.operator) : null, m.garageName ?? null, !one && num(m.pvr) ? `PVR ${m.pvr}` : null].filter(Boolean).map(esc).join(' · ');
-      const facts = one ? [m.operator ? ['Operator', shortOp(m.operator)] : null, num(m.pvr) ? ['PVR', m.pvr] : null, m.propulsion ? ['Power', title(m.propulsion)] : null].filter(Boolean) : [];
+      const facts = one ? [m.operator ? ['Operator', opInitials(m.operator), m.operator] : null, m.garage ? ['Garage', m.garage, m.garageName] : null, num(m.pvr) ? ['PVR', m.pvr] : null, m.propulsion ? ['Power', title(m.propulsion)] : null].filter(Boolean) : [];
       return `<div class="netmap-card ${one ? 'full' : 'compact'}" style="border-left-color:${col}">
         <span class="rnum ${esc(t)}">${esc(p)}</span>
         <div class="t"><b>${esc(where || m.operator || '')}</b>${one ? '' : `<small><i class="nm-dot" style="background:${col}"></i>${where ? sub : [TYPE_LABEL[t], m.garageName].filter(Boolean).map(esc).join(' · ')}</small>`}</div>
         <button class="close" data-rm="${esc(p)}" aria-label="Remove ${esc(p)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        ${one ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl><a class="open" href="#/route/${encodeURIComponent(p)}">Open route ›</a>` : `<a class="go" href="#/route/${encodeURIComponent(p)}" aria-label="Open route ${esc(p)}" title="Open route ${esc(p)}">›</a>`}
+        ${one ? `<dl class="facts">${facts.map(([k, v, full]) => `<div${full ? ` title="${esc(full)}"` : ''}><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl><a class="open" href="#/route/${encodeURIComponent(p)}">Open route ›</a>` : `<a class="go" href="#/route/${encodeURIComponent(p)}" aria-label="Open route ${esc(p)}" title="Open route ${esc(p)}">›</a>`}
       </div>`;
     }).join('');
   }
