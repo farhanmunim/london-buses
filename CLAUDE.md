@@ -7,6 +7,8 @@ Data is fetched and committed by scheduled GitHub Actions; see README.md for the
 ## Layout
 - `index.html`, `js/app/` — main app (views, map, core)
 - `v2.html`, `js/intelligence/` — operator-intelligence prototype, served at `/v2`
+- `app/` — the redesigned app (Vite, TypeScript, Preact), built to `/v3/` by `scripts/build-v1.js`; its data comes
+  from `scripts/build-v3-data.js`, which runs the `/v2` model (`js/intelligence/data.js`) at build time
 - `scripts/` — data fetchers and builders (`npm run <name>`, see package.json)
 - `functions/api/` — the two server endpoints (live vehicles, street works)
 - `tests/verify-*.mjs` — Playwright suites, run with `npm test` (first time: `npm run test:fixtures`)
@@ -14,6 +16,8 @@ Data is fetched and committed by scheduled GitHub Actions; see README.md for the
 
 ## Rules
 - Never edit generated data in `data/api/` by hand; change the script that builds it.
+- `/v3/`, `/api/v1/` and `app/public/data/` are build output and gitignored. `npm run dev-v3` serves the app with hot reload;
+  `npm run typecheck-v3` must pass. Colours, sizes and spacing in `app/` come from `app/src/styles/tokens.css` only.
 - Commits from the data bots start with `data:`. Don't use that prefix for code changes.
 - Run `npm test` (or the relevant `node tests/verify-<name>.mjs`) before saying a fix works.
 

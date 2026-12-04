@@ -12,3 +12,20 @@
 /archive/docs /docs 301
 /archive/docs/ /docs 301
 /archive/docs/index.html /docs 301
+# /v3 is the redesigned app (source in app/, built to /v3/ on deploy). It uses real paths, so each
+# view is rewritten to the app shell. Listed one by one so /v3/assets, /v3/data and /v3/manifest.json
+# are never caught; any other /v3 path reaches 404.html, which hands it back to the app.
+/v3/operators /v3/index.html 200
+/v3/pricing /v3/index.html 200
+/v3/tenders /v3/index.html 200
+/v3/pipeline /v3/index.html 200
+/v3/renewals /v3/index.html 200
+/v3/routes /v3/index.html 200
+/v3/map /v3/index.html 200
+/v3/garages /v3/index.html 200
+/v3/fleet /v3/index.html 200
+/v3/performance /v3/index.html 200
+/v3/styleguide /v3/index.html 200
+/v3/operators/* /v3/index.html 200
+/v3/routes/* /v3/index.html 200
+/v3/garages/* /v3/index.html 200

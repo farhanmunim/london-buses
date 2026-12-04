@@ -12,7 +12,9 @@
 # previous JS/CSS against the new HTML and silently missed features (observed
 # 2026-07-31). There are no fingerprinted filenames in this no-build setup, so
 # revalidation is the only safe policy; with ETags each check is a 304 and the
-# module graph loads consistently versioned. Rule blocks below stay
+# module graph loads consistently versioned. The /v3 app is the exception: Vite
+# fingerprints its assets and its data sits under a content-hash directory, so both
+# are cached for a year; its HTML and manifest.json revalidate. Rule blocks below stay
 # comment-free — the _headers parser only reliably tolerates comments up here.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -34,4 +36,10 @@
 /archive/v1/css/*
   Cache-Control: public, max-age=0, must-revalidate
 /site-banner.js
+  Cache-Control: public, max-age=0, must-revalidate
+/v3/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/v3/data/*
+  Cache-Control: public, max-age=31536000, immutable
+/v3/manifest.json
   Cache-Control: public, max-age=0, must-revalidate

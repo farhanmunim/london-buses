@@ -59,7 +59,7 @@ The data is published as an open, CORS-enabled JSON API at `https://londonbuses.
 
 ## Code layout
 
-No build step: the pages are plain HTML that load native ES modules and ordinary stylesheets, so what is in the repo is what is served.
+The main app and `/v2` have no build step: the pages are plain HTML that load native ES modules and ordinary stylesheets, so what is in the repo is what is served. The redesigned app at `/v3` is the exception and is described below.
 
 ```
 index.html              the app shell (markup + <link>/<script> tags only)
@@ -74,9 +74,23 @@ js/app/core/            data layer, utils, router + navigation state, shell, the
 js/app/map/             shared Leaflet layers (layers.js) and the single-route map
 js/app/views/           one module per page: routes, route-detail, network-map, operators, garages, stops, …
 js/intelligence/        same idea for the Intelligence page: data/state/format, views/, drawer/, map/, ui/
+app/                    source of the /v3 app (Vite, TypeScript, Preact); see "The /v3 app" below
+v3/                     GENERATED at deploy time from app/ (gitignored)
 ```
 
 State that several views write (the navigation token, live-poll timers, the current Leaflet map) lives in `js/app/core/nav.js` as properties of one exported `state` object, because an ES module cannot reassign another module's binding. `_headers` makes `/js/*` and `/css/*` revalidate on every load (ETag → 304), so a deploy can never serve a mixed old/new module graph.
+
+## The /v3 app
+
+`/v3` is a rebuild of the site as one app with a new design system. It is a first cut that runs alongside `/` and `/v2`, and it does not replace either yet.
+
+- **What it covers.** Overview, Operators, Pricing, Awards, Pipeline, Renewals, Routes (list, quick-look drawer, route page), Map, Garages, Fleet, Performance, and a style guide. Stops, Service, Street works, Traffic orders, CPI-CPA, Data and API, and About are sidebar links to the current app.
+- **Scope.** A switcher in the top bar narrows every page to one operator or one garage. The choice lives in the URL (`?scope=op:Metroline`, `?scope=gar:HO`), so a link carries it.
+- **Source.** `app/src/`: `lib/` (data access, router, formatting, types), `ui/` (shell, table, charts, palette, drawer), `views/` (one file per group of pages), `styles/tokens.css` (every colour, size, space and duration) and `styles/app.css`.
+- **Data.** `scripts/build-v3-data.js` runs the `/v2` model (`js/intelligence/data.js`) in Node over `api/v1/` and writes compact view models to `app/public/data/<hash>/`: `core.json` (about 64 KB gzipped, all the first view needs), `contracts.json`, `lines.json` and one file per route. The directory name is a hash of the content, so those files are cached for a year and `manifest.json` (revalidated) points at the current one.
+- **Build.** `scripts/build-v1.js`, the deploy command, ends by calling `scripts/build-v3.js`, which writes the data and runs Vite into `/v3/`. If Vite is not installed the rest of the site still builds and the log says `/v3 was NOT built`.
+- **Routing.** Real paths (`/v3/routes/25`). `_redirects` rewrites each view to the app shell; any other `/v3` path lands on `404.html`, which hands it back to the app.
+- **Working on it.** `npm run dev-v3` (hot reload at `http://localhost:5173/v3/`), `npm run typecheck-v3`, `npm run build-v3`, and `node tests/verify-v3.mjs`.
 
 ## Corrections
 
@@ -92,4 +106,4 @@ The code is published for transparency; see [LICENSE](LICENSE). The data comes f
 
 ## Tech
 
-Vanilla JavaScript and [Leaflet](https://leafletjs.com/), with the light basemap drawn by [MapLibre GL](https://maplibre.org/) through the maplibre-gl-leaflet bridge (OpenFreeMap vector tiles; CARTO raster tiles for dark mode and as the fallback). No framework. No bundler. One HTML file.
+Vanilla JavaScript and [Leaflet](https://leafletjs.com/), with the light basemap drawn by [MapLibre GL](https://maplibre.org/) through the maplibre-gl-leaflet bridge (OpenFreeMap vector tiles; CARTO raster tiles for dark mode and as the fallback). No framework. No bundler. One HTML file. The `/v3` rebuild uses [Vite](https://vite.dev/), TypeScript, [Preact](https://preactjs.com/) and MapLibre GL directly.
