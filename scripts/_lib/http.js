@@ -2,7 +2,7 @@
  * http.js — Shared HTTP helpers for the pipeline.
  *
  * Every fetcher needs: a `fetch` with a hard timeout (so a slow upstream
- * can't hang the weekly CI run), a HEAD-only variant (so we can compare
+ * can't hang a scheduled CI run), a HEAD-only variant (so we can compare
  * `Last-Modified` before pulling a multi-MB body), and a default User-Agent
  * stamped with the package version. This module provides all three so
  * scripts don't reimplement them inconsistently.

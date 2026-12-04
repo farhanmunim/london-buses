@@ -27,7 +27,7 @@ How the pieces fit together is explained in `docs.html` (sections 9–12); per-f
    | `DTRO_CLIENT_ID`, `DTRO_API_KEY`, `DTRO_CLIENT_SECRET` | `fetch-dtro.js` (status), *optional* | d-tro.dft.gov.uk, register, create an application, copy the id and key/secret pair. Without them the step logs a skip and the rest of the run is unaffected. |
 
    `GITHUB_TOKEN` is provided by Actions automatically; nothing to add.
-6. **Run the nightly workflow once by hand** (Actions → "Nightly Data Refresh" → Run workflow) and watch it finish green. It proves the keys, commits a `data: nightly refresh …` commit and, through the `workflow_run` trigger, kicks the tender sweep. The four schedules then run on their own:
+6. **Run the nightly workflow once by hand** (Actions → "Nightly Data Refresh" → Run workflow) and watch it finish green. It proves the keys, commits a `data: nightly refresh …` commit and, through the `workflow_run` trigger, kicks the CPI watch. The five schedules then run on their own:
 
    | Workflow | Schedule (UTC) | What it refreshes |
    |---|---|---|
@@ -35,6 +35,7 @@ How the pieces fit together is explained in `docs.html` (sections 9–12); per-f
    | `refresh-status.yml` | every 2 h, 07:41–21:41 | service status, diversions + history, TIMS roadworks, the street-works drain, D-TRO orders |
    | `refresh-fleet.yml` | 07:20 / 15:20 / 23:20 | arrivals sweep + DVLA fleet records |
    | `refresh-tenders.yml` | hourly 07:20–20:20, plus after every status/fleet run | tender awards and the programme |
+   | `refresh-cpi.yml` | every 10 min 06:00–09:50, hourly 10:03–17:03, plus after every status/fleet/nightly run | CPI-CPA (a no-op except on ONS release day) |
 
    The workflow *names* ("Intraday Status Refresh", "Intraday Fleet Sweep") are referenced by `refresh-tenders.yml`'s `workflow_run` trigger, rename one and rename the reference too. GitHub disables scheduled workflows after 60 days with no repository activity; the data commits themselves keep the repository active.
 
@@ -64,7 +65,7 @@ The site is static files from `main`, plus two endpoints. Either host below work
 
 **Option A: Cloudflare Pages (how it runs today)**
 
-1. Pages → Create project → connect the repository. Production branch `main`, no build command, output directory `/`.
+1. Pages → Create project → connect the repository. Production branch `main`, build command `node scripts/build-v1.js`, output directory `/`, environment variable `NODE_VERSION=22`.
 2. Settings → Environment variables (Production): `BODS_API_KEY`, `GITHUB_REPO`, `GITHUB_TOKEN` (encrypt all three).
 3. Settings → Builds → exclude `streetworks-inbox` and `streetworks-archive` from preview builds, or every street-works event triggers a preview deploy.
 4. Custom domain → add the domain; Cloudflare issues the certificate. `_headers`, `_redirects` and `functions/` are picked up automatically.

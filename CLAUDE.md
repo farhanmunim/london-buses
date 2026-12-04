@@ -19,6 +19,7 @@ Data is fetched and committed by scheduled GitHub Actions; see README.md for the
 
 ## GitHub workflow (issues → fixes → PRs)
 Everything goes through GitHub issues and pull requests. Nothing is pushed straight to `main`.
+The flow is always: issue → branch → fix → review your own diff → tests pass → PR → merge.
 
 **Raising issues.** When you find a bug, broken data, or tech debt that is outside the task
 you're working on, don't fix it on the side. Raise it with `/raise-issue` (or `gh issue create`)
@@ -32,4 +33,7 @@ so you don't file a duplicate. Mention the new issue number in your summary.
 3. Keep the change to what the issue asks. Note anything else you spot as a new issue.
 4. Add or update a test in `tests/` when the bug is testable.
 5. Open a PR whose body starts with `Fixes #<n>`, then explains the cause, the fix, and how it was tested.
-6. Leave merging to Farhan.
+6. Merge only when every step above is done: an issue exists, the work is on its own branch, you have
+   read your own diff, the relevant tests pass, and the PR explains cause, fix and testing. Then you may
+   squash-merge your own PR. If tests fail or could not be run, the change goes beyond the issue, or
+   anything is uncertain, leave the PR open for Farhan and say why. Never merge someone else's PR.

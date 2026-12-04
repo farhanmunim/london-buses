@@ -7,7 +7,7 @@ import { sanitizeRecord } from './_lib/sanitize.js';
  * API is the bus registration (e.g. `LK20FNZ`), so this gives us the set of
  * registrations actually working a route at the moment of the snapshot.
  *
- * Designed to run weekly at peak (Mondays 09:00 UTC = 09:00 GMT / 10:00 BST)
+ * Runs on every nightly refresh and fleet sweep (it was once a weekly Monday-peak job)
  * so the snapshot catches a representative active fleet. Each refresh appends
  * newly-seen registrations to the per-route set; entries older than
  * `OBSERVATION_TTL_DAYS` are pruned. Steady-state coverage is well above 90%

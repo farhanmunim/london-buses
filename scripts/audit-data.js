@@ -1,7 +1,7 @@
 /**
  * audit-data.js — Systematic data-quality audit.
  *
- * Runs as the final step in the weekly pipeline. Walks every record in
+ * Runs as the final step in the nightly pipeline. Walks every record in
  * route_classifications.json, vehicle-fleet.json, garages.geojson, and the
  * source/ caches, and checks every field against plausibility constraints.
  * Emits a structured report and exits non-zero when CRITICAL issues are
@@ -16,7 +16,7 @@
  *   INFO     — coverage notes (how many ghost routes, % null per field).
  *
  * Output:
- *   data/audit/data-quality.json (full report, committed weekly)
+ *   data/audit/data-quality.json (full report, committed nightly)
  *   stdout summary (CI logs)
  *
  * Run:  node scripts/audit-data.js

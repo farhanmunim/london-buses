@@ -2,7 +2,7 @@
  * _lib/arrivals.js — shared helpers for reading the active fleet from TfL
  * `/Line/<id>/Arrivals`.
  *
- * fetch-route-vehicles.js (weekly snapshot → route-vehicles.json) uses this
+ * fetch-route-vehicles.js (per-run snapshot → route-vehicles.json) uses this
  * to turn an Arrivals payload into a set of valid UK registration plates.
  * Kept as a shared module so any future collector reuses the exact same
  * validation regex — a divergence would let one collector accept bonnet
