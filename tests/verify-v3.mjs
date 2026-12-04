@@ -1,7 +1,6 @@
 /* /v3 — the redesigned app (source in app/, built to /v3/ by scripts/build-v1.js, which `npm test` runs first).
    Checks the shell, the scope lens, every view, deep links, the palette, the drawer and the size budgets. */
-import pw from '/opt/node-tools/node_modules/playwright/index.js';
-const { chromium } = pw;
+import { chromium } from 'playwright-core';
 import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
 import { createServer } from 'http';
 import { extname, join } from 'path';
