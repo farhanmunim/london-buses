@@ -24,4 +24,7 @@ Fixes #<n>
 ## Testing
 ```
 
-7. Reply with the PR link. Don't merge. If you spotted unrelated problems, raise them with `/raise-issue`.
+7. Read your own diff once more. If the tests pass and the change stays within the issue, squash-merge the PR
+   (`gh api -X PUT repos/farhanmunim/london-buses/pulls/<pr>/merge -f merge_method=squash`). If tests fail, could
+   not be run, or anything is uncertain, leave it open for Farhan and say why.
+8. Reply with the PR link and whether it was merged. If you spotted unrelated problems, raise them with `/raise-issue`.

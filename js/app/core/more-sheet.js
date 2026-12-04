@@ -1,6 +1,6 @@
-/* "More" sheet — Garages, Stops, Diversions, Mileage, CPI-CPA and About behind one affordance on both breakpoints. */
+/* "More" sheet — Garages, Stops, Diversions, Street works, Traffic orders, Mileage, CPI-CPA, Intelligence and About behind one affordance on both breakpoints. */
 
-/* ── "More" sheet — Garages, Stops, Diversions, Mileage, CPI-CPA and About
+/* ── "More" sheet — Garages, Stops, Diversions, Street works, Traffic orders, Mileage, CPI-CPA, Intelligence and About
    live behind one affordance on both breakpoints, so each bar keeps roomy
    primary destinations. One element: bottom sheet above the mobile tabbar,
    or pinned under the desktop More button when that one opened it. Toggles

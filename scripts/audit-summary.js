@@ -3,7 +3,7 @@
  * actionable buckets. Outputs a human-readable summary and a tighter
  * disagreements CSV for review.
  *
- * **On-demand audit tool — NOT part of the weekly pipeline.** Run after
+ * **On-demand audit tool — NOT part of the nightly pipeline.** Run after
  * `npm run audit-vehicle-data` to spot routes where our classification
  * disagrees with bustimes.org's fleet listing. Useful when investigating
  * a suspected pipeline regression or fleet drift.

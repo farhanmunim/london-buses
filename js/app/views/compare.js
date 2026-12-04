@@ -1,4 +1,4 @@
-/* View: Compare — several routes side by side, one column each, the key facts in rows. Opened from the Routes
+/* View: Side by side (the file keeps its old name) — several routes side by side, one column each, the key facts in rows. Opened from the Routes
    page's Multiselect or from the map with two or more routes selected (#/side-by-side/25,88,N38?from=map). */
 import { D } from '../core/data.js';
 import { gone, routesViewState, state } from '../core/nav.js';

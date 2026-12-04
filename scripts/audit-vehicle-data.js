@@ -1,13 +1,13 @@
 /**
  * audit-vehicle-data.js — Cross-source audit of per-route vehicle data.
  *
- * **On-demand audit tool — NOT part of the weekly pipeline.** Kept in `scripts/`
+ * **On-demand audit tool — NOT part of the nightly pipeline.** Kept in `scripts/`
  * for future audits whenever someone suspects vehicle data drift; surfaces
  * issues like DVLA misclassification on hybrid chassis or routes mid-fleet
  * transition. Re-run with `npm run audit-vehicle-data` followed by
  * `npm run audit-summary`. The bustimes.org per-operator scrape is the only
  * live network call — the other four sources reuse data already collected by
- * the weekly pipeline (no extra TfL or DVLA calls).
+ * the nightly pipeline (no extra TfL or DVLA calls).
  *
  * Generates 5 CSVs in data/audit/, one per source. Each row is the raw fact
  * the source reports — no inference, no enrichment. The point is to compare

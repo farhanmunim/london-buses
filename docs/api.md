@@ -29,7 +29,7 @@ The website is a client of this API (`js/app/core/data.js`, `js/intelligence/dat
 Attribution is mandatory per dataset, check each source's licence before publishing it (see `ATTRIBUTION`).
 
 ## Freshness
-Every data commit is one Pages build, and builds are the scarce free resource (500/month; the pipeline uses ~330). The API adds none. Current cadences: status/diversions ~2 h, tenders hourly in the TfL publication window, fleet 8 h, the rest daily or static.
+Every data commit is one Pages build, and builds are the scarce free resource (500/month; the pipeline uses roughly 330 to 375, about 12 a day). The API adds none. Current cadences: status/diversions ~2 h, tenders hourly in the TfL publication window, fleet 8 h, the rest daily or static.
 **If fresher status is ever needed:** don't add paid services. Run a small poller on the Coolify VPS (one TfL call every few minutes, held in memory, served with CORS at e.g. `data.londonbuses.org` behind Cloudflare's free cache), and have the apps prefer it with the static copy as fallback. Not built, nobody needs it yet; the site already calls TfL directly for per-route live status.
 
 ## Live buses
