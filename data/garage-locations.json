@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:16:54.232Z",
+  "generatedAt": "2026-12-12T19:00:13.677Z",
   "count": 75,
   "garages": {
     "A": {
@@ -389,7 +389,7 @@
       "address": "Ernest Avenue, West Norwood, London, SE27 0HN",
       "lat": 51.430084,
       "lon": -0.103945,
-      "pvr": 132,
+      "pvr": 125,
       "capacity": 200
     },
     "NP": {
@@ -609,7 +609,7 @@
       "address": "Brighton Road, Croydon, Surrey, CR2 6EL",
       "lat": 51.354252,
       "lon": -0.097512,
-      "pvr": 97,
+      "pvr": 101,
       "capacity": 135
     },
     "TF": {
@@ -629,7 +629,7 @@
       "address": "719 London Road, Thornton Heath, CR7 6AU",
       "lat": 51.39323,
       "lon": -0.114381,
-      "pvr": 78,
+      "pvr": 81,
       "capacity": 120
     },
     "TL": {
