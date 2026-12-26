@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-25T10:45:28Z",
-  "route_count": 673,
+  "generated_at_utc": "2026-12-26T10:12:58Z",
+  "route_count": 670,
   "routes": {
     "1": {
       "service_types": [
@@ -142,9 +142,9 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Parkgate Road",
-        "qualifier": "",
-        "full": "Parkgate Road"
+        "destination": "Battersea Bridge, South Side",
+        "qualifier": "Parkgate Road",
+        "full": "Battersea Bridge, South Side, Parkgate Road"
       },
       "inbound": {
         "destination": "Newington Green",
@@ -1053,16 +1053,18 @@
       }
     },
     "72": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "East Acton",
-        "qualifier": "",
-        "full": "East Acton"
+        "destination": "Hammersmith Bridge, North Side",
+        "qualifier": "Hammersmith Bridge Road",
+        "full": "Hammersmith Bridge, North Side, Hammersmith Bridge Road"
       },
       "inbound": {
-        "destination": "Alton Estate",
-        "qualifier": "",
-        "full": "Alton Estate"
+        "destination": "East Acton",
+        "qualifier": "Brunel Road",
+        "full": "East Acton, Brunel Road"
       }
     },
     "73": {
@@ -1351,10 +1353,12 @@
       }
     },
     "94": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "Marble Arch",
-        "qualifier": "",
+        "qualifier": "Marble Arch Station",
         "full": "Marble Arch"
       },
       "inbound": {
@@ -3119,93 +3123,81 @@
       }
     },
     "214": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Moorgate, Finsbury Square",
-        "qualifier": "Finsbury Square",
-        "full": "Moorgate, Finsbury Square"
+        "destination": "Liverpool Street Station",
+        "qualifier": "",
+        "full": "Liverpool Street Station"
       },
       "inbound": {
-        "destination": "Highgate Village",
-        "qualifier": "Highgate School",
-        "full": "Highgate Village, Highgate School"
+        "destination": "Highgate",
+        "qualifier": "",
+        "full": "Highgate"
       }
     },
     "215": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Walthamstow Central",
-        "qualifier": "Walthamstow Bus Station",
-        "full": "Walthamstow Central, Walthamstow Bus Station"
+        "destination": "Walthamstow",
+        "qualifier": "",
+        "full": "Walthamstow"
       },
       "inbound": {
-        "destination": "Lee Valley Camp Site",
+        "destination": "Lee Valley Campsite",
         "qualifier": "",
-        "full": "Lee Valley Camp Site"
+        "full": "Lee Valley Campsite"
       }
     },
     "216": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Kingston",
-        "qualifier": "Cromwell Road Bus Station",
-        "full": "Kingston, Cromwell Road Bus Station"
+        "qualifier": "",
+        "full": "Kingston"
       },
       "inbound": {
         "destination": "Staines",
-        "qualifier": "Staines Bus Station",
+        "qualifier": "",
         "full": "Staines"
       }
     },
     "217": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Turnpike Lane Station",
-        "qualifier": "Turnpike Lane Bus Station",
-        "full": "Turnpike Lane Station, Turnpike Lane Bus Station"
+        "destination": "Wood Green Turnpike Lane Station",
+        "qualifier": "",
+        "full": "Wood Green Turnpike Lane Station"
       },
       "inbound": {
         "destination": "Waltham Cross",
-        "qualifier": "Waltham Cross Bus Station",
+        "qualifier": "",
         "full": "Waltham Cross"
       }
     },
     "218": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "North Acton",
-        "qualifier": "North Acton Station",
-        "full": "North Acton"
+        "destination": "Hammersmith",
+        "qualifier": "",
+        "full": "Hammersmith"
       },
       "inbound": {
-        "destination": "Hammersmith",
-        "qualifier": "Hammersmith Bus Station",
-        "full": "Hammersmith"
+        "destination": "North Acton",
+        "qualifier": "",
+        "full": "North Acton"
       }
     },
     "219": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Clapham Junction",
-        "qualifier": "Falcon Lane",
-        "full": "Clapham Junction, Falcon Lane"
+        "destination": "Clapham Junction Asda",
+        "qualifier": "",
+        "full": "Clapham Junction Asda"
       },
       "inbound": {
         "destination": "Wimbledon",
-        "qualifier": "Francis Grove",
-        "full": "Wimbledon, Francis Grove"
+        "qualifier": "",
+        "full": "Wimbledon"
       }
     },
     "220": {
@@ -3479,16 +3471,18 @@
       }
     },
     "238": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Stratford",
-        "qualifier": "",
-        "full": "Stratford"
+        "destination": "Barking",
+        "qualifier": "Barking Station",
+        "full": "Barking"
       },
       "inbound": {
-        "destination": "Barking",
-        "qualifier": "",
-        "full": "Barking"
+        "destination": "Stratford",
+        "qualifier": "Stratford Bus Station",
+        "full": "Stratford"
       }
     },
     "240": {
@@ -5232,63 +5226,55 @@
       }
     },
     "371": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Kingston",
-        "qualifier": "Kingston Hall Road",
-        "full": "Kingston"
+        "destination": "North Sheen Manor Road Sainsbury's",
+        "qualifier": "",
+        "full": "North Sheen Manor Road Sainsbury's"
       },
       "inbound": {
-        "destination": "Richmond, Manor Circus",
-        "qualifier": "Manor Road / Sainsbury's",
-        "full": "Richmond, Manor Circus, Manor Road / Sainsbury's"
+        "destination": "Kingston",
+        "qualifier": "",
+        "full": "Kingston"
       }
     },
     "372": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Lakeside",
-        "qualifier": "Lakeside Bus Station",
-        "full": "Lakeside"
+        "destination": "Hornchurch",
+        "qualifier": "",
+        "full": "Hornchurch"
       },
       "inbound": {
-        "destination": "Hornchurch, Town Centre",
+        "destination": "Lakeside",
         "qualifier": "",
-        "full": "Hornchurch, Town Centre"
+        "full": "Lakeside"
       }
     },
     "375": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
+        "destination": "Romford",
+        "qualifier": "",
+        "full": "Romford"
+      },
+      "inbound": {
         "destination": "Passingford Bridge",
         "qualifier": "",
         "full": "Passingford Bridge"
-      },
-      "inbound": {
-        "destination": "Romford Station",
-        "qualifier": "",
-        "full": "Romford Station"
       }
     },
     "376": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "East Ham, Newham Town Hall",
-        "qualifier": "Newham Town Hall",
-        "full": "East Ham, Newham Town Hall"
+        "destination": "East Ham",
+        "qualifier": "",
+        "full": "East Ham"
       },
       "inbound": {
-        "destination": "Beckton Station",
-        "qualifier": "Beckton Bus Station",
-        "full": "Beckton Station, Beckton Bus Station"
+        "destination": "Beckton",
+        "qualifier": "",
+        "full": "Beckton"
       }
     },
     "377": {
@@ -5652,16 +5638,18 @@
       }
     },
     "406": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Kingston",
-        "qualifier": "",
-        "full": "Kingston"
+        "destination": "Epsom",
+        "qualifier": "Epsom Hospital",
+        "full": "Epsom"
       },
       "inbound": {
-        "destination": "Epsom",
-        "qualifier": "",
-        "full": "Epsom"
+        "destination": "Kingston",
+        "qualifier": "Cromwell Road Bus Station",
+        "full": "Kingston, Cromwell Road Bus Station"
       }
     },
     "407": {
@@ -7399,59 +7387,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Douay Martyrs School",
-        "qualifier": "Swakeleys Drive",
-        "full": "Douay Martyrs School, Swakeleys Drive"
+        "destination": "Swakeleys Drive",
+        "qualifier": "",
+        "full": "Swakeleys Drive"
       },
       "inbound": {
-        "destination": "West Drayton",
-        "qualifier": "Cherry Lane School",
-        "full": "West Drayton, Cherry Lane School"
-      }
-    },
-    "696": {
-      "service_types": [
-        "Regular"
-      ],
-      "outbound": {
-        "destination": "Bishop Ramsey School",
-        "qualifier": "Highgrove Pool & Fitness Centre",
-        "full": "Bishop Ramsey School, Highgrove Pool & Fitness Centre"
-      },
-      "inbound": {
-        "destination": "Hayes, Bourne Avenue",
-        "qualifier": "Conway Drive",
-        "full": "Hayes, Bourne Avenue, Conway Drive"
-      }
-    },
-    "697": {
-      "service_types": [
-        "Regular"
-      ],
-      "outbound": {
-        "destination": "Douay Martyrs School",
-        "qualifier": "Swakeleys Drive",
-        "full": "Douay Martyrs School, Swakeleys Drive"
-      },
-      "inbound": {
-        "destination": "Hayes End, Lansbury Drive",
-        "qualifier": "Balmoral Drive",
-        "full": "Hayes End, Lansbury Drive, Balmoral Drive"
-      }
-    },
-    "698": {
-      "service_types": [
-        "Regular"
-      ],
-      "outbound": {
-        "destination": "Douay Martyrs School",
-        "qualifier": "Swakeleys Drive",
-        "full": "Douay Martyrs School, Swakeleys Drive"
-      },
-      "inbound": {
-        "destination": "Hayes, Bourne Avenue",
-        "qualifier": "Conway Drive",
-        "full": "Hayes, Bourne Avenue, Conway Drive"
+        "destination": "Cherry Lane School",
+        "qualifier": "",
+        "full": "Cherry Lane School"
       }
     },
     "699": {
