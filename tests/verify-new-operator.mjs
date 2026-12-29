@@ -16,7 +16,13 @@ const srv = createServer((req, res) => {
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium' });
 let pass = 0, fail = 0;
 const F = (k, ok) => { console.log((ok ? 'PASS' : 'FAIL') + '  ' + k); ok ? pass++ : fail++; };
-const GO = ['624', '625', '658'];
+/* Go Bus's routes come from the data: its awards, for routes TfL currently lists. TfL drops lines from its API
+   for stretches (school routes over the holidays, for one), so a fixed list goes stale. */
+const GO = (() => {
+  const awards = JSON.parse(readFileSync(ROOT + 'data/api/tenders.json', 'utf8')).byId, live = JSON.parse(readFileSync(ROOT + 'data/api/route-meta.json', 'utf8')).routes;
+  return [...new Set(Object.values(awards).filter(a => a.operator === 'Go Bus').map(a => a.route))].filter(r => live[r]).sort();
+})();
+if(!GO.length){ console.log('FAIL  the data holds no Go Bus award for a route TfL lists, so this suite has nothing to test'); console.log('0/1 new-operator checks passed'); process.exit(1); }
 
 async function open(hash, { running = false, viewport = { width: 1280, height: 900 } } = {}){
   const ctx = await browser.newContext({ viewport }); const page = await ctx.newPage(); page.errors = []; page.on('pageerror', e => page.errors.push(e.message));
@@ -29,7 +35,7 @@ async function open(hash, { running = false, viewport = { width: 1280, height: 9
   });
   await page.route(/cartocdn|openstreetmap\.org|fonts\.|googletagmanager|api\.tfl\.gov\.uk|atlas\.farhan\.app|mochi|openfreemap|basemaps|tiles/, r => r.abort());
   if(running){
-    // the day the route data shows Go Bus running the three routes from its own garage
+    // the day the route data shows Go Bus running its routes from its own garage
     await page.route('**/api/v1/route-meta.json', async r => { const env = await (await r.fetch()).json(), j = env.data; for(const id of GO) Object.assign(j.routes[id], { operator:'Go Bus', company:'Go Bus Ltd', garage:'GBX', garageName:'Go Bus Depot' }); r.fulfill({ json: env }); });
     await page.route('**/api/v1/garages.json', async r => { const env = await (await r.fetch()).json(), j = env.data;
       for(const g of j.garages) g.routes = (g.routes ?? []).filter(x => !GO.includes(x));
@@ -49,7 +55,7 @@ const text = (page, sel = '#main') => page.locator(sel).first().innerText().then
   F('Go Bus is not mixed into the running operators', await page.locator('#oplist .opcard:not(.incoming)').evaluateAll(els => els.every(e => !/Go Bus/.test(e.textContent))));
   await page.click('.opcard.incoming'); await page.waitForTimeout(900);
   const d = await text(page);
-  F('its own page names it, says it is incoming and lists the three routes with the operator they leave', /Go Bus/.test(d) && /incoming/i.test(d) && GO.every(r => new RegExp(`Route ${r}`, 'i').test(d)) && /Go-Ahead London/.test(d) && /provisional/i.test(d));
+  F('its own page names it, says it is incoming and lists its routes with the operator they leave', /Go Bus/.test(d) && /incoming/i.test(d) && GO.every(r => new RegExp(`Route ${r}`, 'i').test(d)) && /Go-Ahead London/.test(d) && /provisional/i.test(d));
   await ctx.close();
   ({ ctx, page } = await open('#/route/624'));
   F('a route being handed over says so, names the new operator and links to it', /changing operator/i.test(await text(page)) && await page.locator('.changenote a[href*="Go%20Bus"]').count() === 1);
@@ -74,12 +80,12 @@ const text = (page, sel = '#main') => page.locator(sel).first().innerText().then
   let { ctx, page } = await open('#/operators', { running: true });
   const cards = await page.locator('#oplist .opcard:not(.incoming)').evaluateAll(els => els.map(e => ({ name: e.querySelector('.nm')?.textContent.trim(), bg: getComputedStyle(e.querySelector('.avatar')).backgroundColor, ini: e.querySelector('.avatar')?.textContent.trim(), text: e.textContent.replace(/\s+/g, ' ') })));
   const go = cards.find(c => c.name === 'Go Bus');
-  F('Go Bus becomes a normal operator card with 3 routes and a garage', !!go && /Routes\s*3/i.test(go.text) && /Garages\s*1/i.test(go.text));
+  F(`Go Bus becomes a normal operator card with ${GO.length} routes and a garage`, !!go && new RegExp(`Routes\\s*${GO.length}`, 'i').test(go.text) && /Garages\s*1/i.test(go.text));
   F('it has its own colour and initials, distinct from Go-Ahead', !!go && go.bg !== cards.find(c => c.name === 'Go-Ahead London').bg && go.ini === 'GB');
   F('the incoming section is gone (the award has become the route data)', await page.locator('.opcard.incoming').count() === 0);
   await page.click('a.opcard[href*="Go%20Bus"]'); await page.waitForTimeout(900);
   const d = await text(page);
-  F('its page shows routes, the garage and its zero-emission figure', /Routes\s*3/i.test(d) && /Go Bus Depot/.test(d) && /Zero-emission\s*0%/i.test(d) && GO.every(r => d.includes(r)));
+  F('its page shows routes, the garage and its zero-emission figure', new RegExp(`Routes\\s*${GO.length}`, 'i').test(d) && /Go Bus Depot/.test(d) && /Zero-emission\s*0%/i.test(d) && GO.every(r => d.includes(r)));
   await ctx.close();
   ({ ctx, page } = await open('#/garages', { running: true }));
   F('the Garages page filters by the new operator and lists its garage', await page.locator('#gopRow').innerText().then(t => /Go Bus/.test(t)) && /Go Bus Depot/.test(await text(page)));
@@ -95,7 +101,7 @@ const text = (page, sel = '#main') => page.locator(sel).first().innerText().then
   const gb = menu.find(m => /^Go Bus/.test(m.t));
   F('Intelligence adds Go Bus as a ninth operator with a colour of its own', menu.length === 10 && /9 operators/.test(menu[0].t) && !!gb && gb.c !== 'rgb(152, 162, 179)' && new Set(menu.slice(1).map(m => m.c)).size === 9);
   await page.click('#opBtn'); await page.click('#opMenu button:has-text("Go Bus")'); await page.waitForTimeout(600);
-  F('selecting it shows its own header, routes and no other operator’s', /Go Bus/.test(await text(page, '#hero h1')) && await page.locator('#routes tbody tr.row').count() === 3);
+  F('selecting it shows its own header, routes and no other operator’s', /Go Bus/.test(await text(page, '#hero h1')) && await page.locator('#routes tbody tr.row').count() === GO.length);
   F('and the incoming note is gone', !/new to the network/.test(await text(page, '#market')));
   F('zero page errors (running, Intelligence)', page.errors.length === 0);
   await ctx.close();

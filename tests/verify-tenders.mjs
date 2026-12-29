@@ -14,6 +14,7 @@ const srv = createServer((req, res) => {
 }).listen(8909);
 const tenders = JSON.parse(readFileSync(join(ROOT, 'data/api/tenders.json')));
 const total = Object.values(tenders.byId).filter(a => a.awardDate).length;
+const awardTotal = Object.keys(tenders.byId).length;
 const progTotal = JSON.parse(readFileSync(join(ROOT, 'data/api/tender-programme.json'))).entries.length;
 // LOTS contract terms: the stated term is joined to the award it describes and never produces an absurd term
 const _all = Object.values(tenders.byId ?? {}), _stated = _all.filter(a => a.termYearsStated), _prov = _all.filter(a => a.provisional);
@@ -153,7 +154,7 @@ const tabs1 = await page.evaluate(() => ({
   hash: location.hash,
 }));
 F('tabs split awards/programme (' + tabs0.labelA + ' | ' + tabs0.labelP + ' → ' + tabs1.hash + ')',
-  tabs0.awardsShown && tabs0.progHidden && /Awards · 2,5\d\d/.test(tabs0.labelA) && /Programme · 1,\d{3}/.test(tabs0.labelP)
+  tabs0.awardsShown && tabs0.progHidden && tabs0.labelA.includes('Awards · ' + awardTotal.toLocaleString('en-GB')) && /Programme · 1,\d{3}/.test(tabs0.labelP)
   && tabs1.awardsHidden && tabs1.progShown && tabs1.hash === '#/tender/programme');
 
 /* programme table */
