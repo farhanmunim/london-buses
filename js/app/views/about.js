@@ -106,8 +106,10 @@ export async function renderAbout(){
       <th style="text-align:right;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding:9px 14px 5px">Next check</th></tr>` +
     GROUPS.map(g => {
       const at = newest(g.keys);
+      // Tender awards: the row's date moves when the wiki or LOTS feeds add a row, so say when TfL's own register last answered.
+      const reached = g.keys.includes('tenders') ? ds.tenders?.sourceCheckedAt : null;
       return `<tr><td>${esc(g.name)}<div style="font-size:11px;color:var(--mu)">${esc(g.sc.label)}</div></td>
-        <td>${at ? `${esc(rel(at))} ago${warn(g.keys)}<div style="font-size:11px;color:var(--mu)">${esc(fmtDate(at) ?? '')}</div>` : '—'}</td>
+        <td>${at ? `${esc(rel(at))} ago${warn(g.keys)}<div style="font-size:11px;color:var(--mu)">${esc(fmtDate(at) ?? '')}</div>${reached ? `<div id="tenderReached" style="font-size:11px;color:var(--mu)">TfL register last reached ${esc(rel(reached))} ago</div>` : ''}` : '—'}</td>
         <td>${esc(nextTxt(g.sc))}</td></tr>`;
     }).join('');
 }

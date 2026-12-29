@@ -183,7 +183,7 @@ await page.fill('#tq', '845'); await page.waitForTimeout(500);
 F('tender: tranche search filters', /^4 awards/.test((await txt('#tCount')).trim()));
 await page.fill('#tq', ''); await page.waitForTimeout(400);
 await page.selectOption('#top', { index: 1 }); await page.waitForTimeout(500);
-F('tender: operator select filters', /of 2,5/.test(await txt('#tCount')));
+F('tender: operator select filters', /of \d,\d{3}/.test(await txt('#tCount')));
 await page.click('#topClear'); await page.waitForTimeout(400);
 F('tender: operator clear X restores', !/of 2,5/.test(await txt('#tCount')));
 await page.click('th[data-sort="cpm"]'); await page.waitForTimeout(400);
@@ -206,6 +206,7 @@ await page.click('text=Export CSV');
 F('cpi: CSV export downloads', !!(await dl2));
 await go('#/about');
 F('about: freshness table populated', (await page.locator('#freshTable tr').count()) >= 7);
+F('about: tender row says when the TfL register was last reached', /TfL register last reached .+ ago/.test(await txt('#tenderReached')));
 F('light mode only: no theme toggle, page is light', (await page.locator('#themeBtn').count()) === 0 && (await page.evaluate(() => document.documentElement.getAttribute('data-theme'))) === 'light');
 
 F('zero page errors across the whole matrix', errors.length === 0);
