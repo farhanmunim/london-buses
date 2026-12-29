@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:14:24.892Z",
+  "generatedAt": "2026-12-29T11:48:23.552Z",
   "summary": {
     "critical": 0,
     "warn": 155,
@@ -48,8 +48,8 @@
       "id": "16",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.13",
-      "note": "fleetSize=50 pvr=16"
+      "actual": "3.06",
+      "note": "fleetSize=49 pvr=16"
     },
     {
       "severity": "WARN",
@@ -282,8 +282,8 @@
       "id": "80",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "5.07",
-      "note": "fleetSize=76 pvr=15"
+      "actual": "5.13",
+      "note": "fleetSize=77 pvr=15"
     },
     {
       "severity": "WARN",
@@ -354,8 +354,8 @@
       "id": "104",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.18",
-      "note": "fleetSize=35 pvr=11"
+      "actual": "3.09",
+      "note": "fleetSize=34 pvr=11"
     },
     {
       "severity": "WARN",
@@ -426,8 +426,8 @@
       "id": "123",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.60",
-      "note": "fleetSize=72 pvr=20"
+      "actual": "3.65",
+      "note": "fleetSize=73 pvr=20"
     },
     {
       "severity": "WARN",
@@ -444,8 +444,17 @@
       "id": "128",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "4.40",
-      "note": "fleetSize=66 pvr=15"
+      "actual": "4.47",
+      "note": "fleetSize=67 pvr=15"
+    },
+    {
+      "severity": "WARN",
+      "scope": "rc",
+      "id": "132",
+      "field": "fleetSize/pvr ratio",
+      "expected": "0.2..3",
+      "actual": "3.13",
+      "note": "fleetSize=50 pvr=16"
     },
     {
       "severity": "WARN",
@@ -561,8 +570,8 @@
       "id": "164",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.79",
-      "note": "fleetSize=53 pvr=14"
+      "actual": "3.71",
+      "note": "fleetSize=52 pvr=14"
     },
     {
       "severity": "WARN",
@@ -572,15 +581,6 @@
       "expected": "0.2..3",
       "actual": "4.69",
       "note": "fleetSize=61 pvr=13"
-    },
-    {
-      "severity": "WARN",
-      "scope": "rc",
-      "id": "171",
-      "field": "fleetSize/pvr ratio",
-      "expected": "0.2..3",
-      "actual": "3.07",
-      "note": "fleetSize=46 pvr=15"
     },
     {
       "severity": "WARN",
@@ -606,8 +606,8 @@
       "id": "180",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "5.00",
-      "note": "fleetSize=85 pvr=17"
+      "actual": "5.06",
+      "note": "fleetSize=86 pvr=17"
     },
     {
       "severity": "WARN",
@@ -642,8 +642,8 @@
       "id": "194",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "9.86",
-      "note": "fleetSize=138 pvr=14"
+      "actual": "9.93",
+      "note": "fleetSize=139 pvr=14"
     },
     {
       "severity": "WARN",
@@ -696,8 +696,8 @@
       "id": "213",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "5.43",
-      "note": "fleetSize=76 pvr=14"
+      "actual": "5.50",
+      "note": "fleetSize=77 pvr=14"
     },
     {
       "severity": "WARN",
@@ -795,8 +795,8 @@
       "id": "250",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "4.41",
-      "note": "fleetSize=97 pvr=22"
+      "actual": "4.36",
+      "note": "fleetSize=96 pvr=22"
     },
     {
       "severity": "WARN",
@@ -813,8 +813,8 @@
       "id": "256",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "5.73",
-      "note": "fleetSize=63 pvr=11"
+      "actual": "5.82",
+      "note": "fleetSize=64 pvr=11"
     },
     {
       "severity": "WARN",
@@ -867,8 +867,8 @@
       "id": "289",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "6.33",
-      "note": "fleetSize=95 pvr=15"
+      "actual": "6.27",
+      "note": "fleetSize=94 pvr=15"
     },
     {
       "severity": "WARN",
@@ -939,8 +939,8 @@
       "id": "330",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.20",
-      "note": "fleetSize=32 pvr=10"
+      "actual": "3.30",
+      "note": "fleetSize=33 pvr=10"
     },
     {
       "severity": "WARN",
@@ -966,8 +966,8 @@
       "id": "365",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "6.08",
-      "note": "fleetSize=73 pvr=12"
+      "actual": "6.00",
+      "note": "fleetSize=72 pvr=12"
     },
     {
       "severity": "WARN",
@@ -993,8 +993,8 @@
       "id": "371",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "7.00",
-      "note": "fleetSize=77 pvr=11"
+      "actual": "7.09",
+      "note": "fleetSize=78 pvr=11"
     },
     {
       "severity": "WARN",
@@ -1038,8 +1038,8 @@
       "id": "405",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "7.30",
-      "note": "fleetSize=73 pvr=10"
+      "actual": "7.20",
+      "note": "fleetSize=72 pvr=10"
     },
     {
       "severity": "WARN",
@@ -1083,8 +1083,8 @@
       "id": "432",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "5.40",
-      "note": "fleetSize=54 pvr=10"
+      "actual": "5.50",
+      "note": "fleetSize=55 pvr=10"
     },
     {
       "severity": "WARN",
@@ -1164,8 +1164,8 @@
       "id": "B16",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.40",
-      "note": "fleetSize=34 pvr=10"
+      "actual": "3.30",
+      "note": "fleetSize=33 pvr=10"
     },
     {
       "severity": "WARN",
@@ -1245,8 +1245,8 @@
       "id": "N15",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.21",
-      "note": "fleetSize=45 pvr=14"
+      "actual": "3.14",
+      "note": "fleetSize=44 pvr=14"
     },
     {
       "severity": "WARN",
@@ -1290,8 +1290,8 @@
       "id": "N53",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "6.45",
-      "note": "fleetSize=71 pvr=11"
+      "actual": "6.36",
+      "note": "fleetSize=70 pvr=11"
     },
     {
       "severity": "WARN",
@@ -1299,8 +1299,8 @@
       "id": "N87",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "5.69",
-      "note": "fleetSize=74 pvr=13"
+      "actual": "5.85",
+      "note": "fleetSize=76 pvr=13"
     },
     {
       "severity": "WARN",
@@ -1344,8 +1344,8 @@
       "id": "SL12",
       "field": "fleetSize/pvr ratio",
       "expected": "0.2..3",
-      "actual": "3.71",
-      "note": "fleetSize=52 pvr=14"
+      "actual": "3.79",
+      "note": "fleetSize=53 pvr=14"
     },
     {
       "severity": "WARN",
@@ -1446,7 +1446,7 @@
       "field": "coverage",
       "expected": "—",
       "actual": {
-        "totalObs": 27602,
+        "totalObs": 27586,
         "missingFleet": 0
       },
       "note": ""
@@ -1457,7 +1457,7 @@
       "id": "data/source/tenders.json",
       "field": "generatedAt",
       "expected": "<=7d old",
-      "actual": "8.1d",
+      "actual": "9.1d",
       "note": ""
     },
     {
@@ -1466,7 +1466,7 @@
       "id": "data/source/tender-programme.json",
       "field": "generatedAt",
       "expected": "<=14d old",
-      "actual": "107.9d",
+      "actual": "108.9d",
       "note": ""
     }
   ]
