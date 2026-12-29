@@ -327,6 +327,8 @@ async function main() {
       const cached = loadCache();
       if (Object.keys(cached.tenders).length) {
         console.warn(`  Browser discovery also failed (${err2.message}) — serving ${Object.keys(cached.tenders).length} cached awards, no refresh this run.`);
+        // Surface the block on the run's summary page; the job itself stays green.
+        if (process.env.GITHUB_ACTIONS) console.log(`::warning title=TfL tender register blocked::Both fetch routes were refused, so no awards were checked this run. Last reached: ${loadJsonCache(OUT_PATH, {}).generatedAt ?? 'unknown'}.`);
         return;
       }
       throw err2;

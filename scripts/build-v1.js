@@ -39,6 +39,22 @@ const attrObjects = ids => ids.map(id => {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const manifest = readJson('api/manifest.json');
+
+// TfL's tender register sits behind a bot check that blocks most runs, and the fetcher
+// then serves its cache. The manifest's fetchedAt for tenders moves whenever the wiki or
+// LOTS feeds add a row, so it hides a long block. source/tenders.json's generatedAt only
+// advances when the register itself answered: serve that as sourceCheckedAt, and mark the
+// dataset stale once it is more than TENDER_STALE_DAYS old. Done here, at deploy, so the
+// time-dependent flag never churns the committed manifest.
+const TENDER_STALE_DAYS = 14;
+{
+  let reached = null;
+  try { reached = readJson('source/tenders.json').generatedAt ?? null; } catch { /* no cache yet */ }
+  if (manifest.datasets?.tenders && reached) {
+    manifest.datasets.tenders.sourceCheckedAt = reached;
+    if (Date.now() - new Date(reached).getTime() > TENDER_STALE_DAYS * 86_400_000) manifest.datasets.tenders.status = 'stale';
+  }
+}
 let files = 0;
 
 const stampOf = (d, name) =>
@@ -64,7 +80,7 @@ const loaded = {};
 const schemaHints = {};
 const describe = v => Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v;
 for (const ds of DATASETS) {
-  const data = readJson(ds.file);
+  const data = ds.name === 'manifest' ? manifest : readJson(ds.file);   // the manifest carries the tender register date added above
   loaded[ds.name] = data;
   const mf = manifest.datasets?.[ds.name];
   write(`${ds.name}.json`, envelope(`${ds.name}.json`, data, {
