@@ -125,6 +125,10 @@ Client-side aggregates (e.g. operator-level PVR share, electrification) are comp
 
 TfL's `/Line/Mode/bus` drops lines for stretches and brings them back (ten routes on 2026-12-05, school routes 625 and 664 at the end of term). `scripts/_lib/route-grace.js` keeps a route that was served yesterday but is missing today for 30 days, counted from the first day it was missing. `fetch-route-stops.js`, `fetch-route-destinations.js` and `fetch-frequencies.js` carry the route's previous records forward during that time. `data/route-unlisted.json` lists the routes currently in grace (`{graceDays, routes: {ID: {since}}}`), and `route-meta.json` gives each of them `unlistedSince`, which the route page shows as "Not currently listed by TfL". After 30 days the route is dropped as withdrawn. A list of fewer than 500 lines is treated as a TfL fault and changes nothing.
 
+### Last-known-good in the per-route fetchers
+
+`fetch-route-destinations.js` and `fetch-frequencies.js` rebuild their files each night. A route that TfL lists but returns nothing for keeps yesterday's record (for destinations, a single missing direction too), through `scripts/_lib/last-known-good.js`. Both refuse to write fewer than 500 routes and exit non-zero instead, leaving the previous file in place. `fetch-route-stops.js` already worked this way.
+
 ### Field-precedence (in `build-classifications.js`)
 
 ```

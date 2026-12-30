@@ -22,7 +22,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadEnv } from './_lib/env.js';
 import { gracedRoutes } from './_lib/route-grace.js';
+import { keepLastKnown, tooThin } from './_lib/last-known-good.js';
 import { fetchWithTimeout, userAgentHeaders } from './_lib/http.js';
+
+const MIN_ROUTES = 500;   // TfL serves ~675 bus routes
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -277,11 +280,19 @@ async function main() {
     if (!routes[id]) routes[id] = entry;
   }
 
-  // Routes TfL has stopped listing keep their previous entry for a grace period (see _lib/route-grace.js).
+  // Keep yesterday's entry (or a single missing direction of it) for every route that should still be here:
+  // those TfL lists but returned nothing for, and those in their grace period (see _lib/route-grace.js).
   {
     let prev = {};
     try { prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')).routes ?? {}; } catch { /* first run */ }
-    for (const id of Object.keys(gracedRoutes(routeIds))) if (!routes[id] && prev[id]) routes[id] = prev[id];
+    const { restored } = keepLastKnown(routes, prev, [...routeIds, ...Object.keys(gracedRoutes(routeIds))], ['outbound', 'inbound']);
+    if (restored.length) console.warn(`  kept last-known-good destinations for ${restored.length} routes: ${restored.slice(0, 30).join(', ')}${restored.length > 30 ? '…' : ''}`);
+  }
+
+  // Validation gate: better to serve yesterday's file than a fragment of today's.
+  if (tooThin(Object.keys(routes).length, MIN_ROUTES)) {
+    console.error(`Validation failed: ${Object.keys(routes).length} routes with destinations (need ≥${MIN_ROUTES}) — nothing written`);
+    process.exit(1);
   }
 
   const sorted = {};
