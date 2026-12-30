@@ -99,6 +99,7 @@ jobs:
             data/geometry-source.json \
             data/garage-locations.json \
             data/frequencies.json \
+            data/route-unlisted.json \
             data/garages.geojson || true
 
           # Persist the data-quality audit report. The refresh hard-fails on
@@ -178,12 +179,12 @@ jobs:
                 data/routes-overview.geojson data/route_destinations.json \
                 data/route_stops.json data/stops.json data/route_classifications.json \
                 data/build-meta.json data/geometry-source.json data/garage-locations.json \
-                data/frequencies.json data/garages.geojson data/audit data/source data/routes || true
+                data/frequencies.json data/route-unlisted.json data/garages.geojson data/audit data/source data/routes || true
               node scripts/build-api.js
               git add -A data/api/ data/routes-overview.geojson data/route_destinations.json \
                 data/route_stops.json data/stops.json data/route_classifications.json \
                 data/build-meta.json data/geometry-source.json data/garage-locations.json \
-                data/frequencies.json data/garages.geojson || true
+                data/frequencies.json data/route-unlisted.json data/garages.geojson || true
               git add -f data/audit/data-quality.json data/source/geocode_cache.json \
                 data/source/vehicle-fleet.json data/source/route-vehicles.json \
                 data/source/tenders.json data/source/fandom-tenders.json data/source/lots-tenders.json \

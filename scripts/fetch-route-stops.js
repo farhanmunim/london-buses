@@ -33,6 +33,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadEnv } from './_lib/env.js';
+import { gracedRoutes, GRACE_DAYS } from './_lib/route-grace.js';
 import { fetchWithTimeout, userAgentHeaders } from './_lib/http.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -137,6 +138,9 @@ async function main() {
   const lines = await fetchJson(apiUrl('/Line/Mode/bus'));
   let routeIds = [...new Set(lines.map(l => String(l.id).toUpperCase()))].sort();
   console.log(`  ${routeIds.length} routes found`);
+  // Routes TfL has stopped listing keep yesterday's stops for a grace period (see _lib/route-grace.js).
+  const graced = Object.keys(gracedRoutes(routeIds));
+  if (graced.length) console.log(`  ${graced.length} routes not listed by TfL, kept for up to ${GRACE_DAYS} days: ${graced.join(', ')}`);
 
   // Debug aid: ONLY_ROUTES=88,24 node scripts/fetch-route-stops.js — skips
   // the validation gate and processes just those routes (nothing merged out).
@@ -216,6 +220,8 @@ async function main() {
     done++;
     if (done % 50 === 0) console.log(`  ${done}/${routeIds.length}`);
   }, 4, 150);   // 3 HTTP calls per route → ~450 req/min ceiling, under TfL's 500
+
+  if (!only.length) failed.push(...graced);   // restored below from the previous files, like a failed fetch
 
   // Last-known-good merge: a route whose fetch failed (or that is frozen for
   // a diversion) keeps its previous entry rather than vanishing from the

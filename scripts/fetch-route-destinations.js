@@ -21,6 +21,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadEnv } from './_lib/env.js';
+import { gracedRoutes } from './_lib/route-grace.js';
 import { fetchWithTimeout, userAgentHeaders } from './_lib/http.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -274,6 +275,13 @@ async function main() {
   };
   for (const [id, entry] of Object.entries(HARDCODED)) {
     if (!routes[id]) routes[id] = entry;
+  }
+
+  // Routes TfL has stopped listing keep their previous entry for a grace period (see _lib/route-grace.js).
+  {
+    let prev = {};
+    try { prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')).routes ?? {}; } catch { /* first run */ }
+    for (const id of Object.keys(gracedRoutes(routeIds))) if (!routes[id] && prev[id]) routes[id] = prev[id];
   }
 
   const sorted = {};

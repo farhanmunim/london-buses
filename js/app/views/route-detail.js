@@ -58,6 +58,9 @@ export async function renderRouteDetail(name){
       </div>
     </div>`;
 
+  /* TfL's feed has stopped listing the route; the pipeline keeps it for a grace period (scripts/_lib/route-grace.js) */
+  if(m.unlistedSince) document.getElementById('dstatus')?.insertAdjacentHTML('beforebegin', `<div class="changenote" id="unlistedNote" role="note"><b>Not currently listed by TfL.</b> TfL's feed has left this route out since ${esc(fmtDate(m.unlistedSince) ?? m.unlistedSince)}, which can be temporary (school routes drop out over the holidays). The details below are the last ones published.</div>`);
+
   /* a changeover already awarded: who takes the route over and when (provisional awards say so) */
   D.incoming().then(inc => {
     const i = inc.byRoute.get(route.name); if(!i || gone(tok)) return;

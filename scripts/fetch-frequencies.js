@@ -22,6 +22,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadEnv } from './_lib/env.js';
+import { gracedRoutes } from './_lib/route-grace.js';
 import { fetchWithTimeout, userAgentHeaders } from './_lib/http.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -279,6 +280,12 @@ async function main() {
   }
 
   const sorted = {};
+  // Routes TfL has stopped listing keep their previous band for a grace period (see _lib/route-grace.js).
+  {
+    let prev = {};
+    try { prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')) ?? {}; } catch { /* first run */ }
+    for (const id of Object.keys(gracedRoutes(ids))) if (!out[id] && prev[id]) out[id] = prev[id];
+  }
   for (const k of Object.keys(out).sort()) sorted[k] = out[k];
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(sanitizeRecord(sorted)), 'utf8');
