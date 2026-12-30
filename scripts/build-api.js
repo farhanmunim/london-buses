@@ -104,6 +104,8 @@ const activeRoutes = new Set(Object.keys(read(DATA('route_stops.json')).routes ?
     d.setMonth(d.getMonth() + Math.round((years % 1) * 12));
     return d.toISOString().slice(0, 10);
   };
+  // Routes TfL has stopped listing but that are still inside the grace period (scripts/_lib/route-grace.js).
+  const unlisted = tryRead(DATA('route-unlisted.json'))?.routes ?? {};
   const routes = {};
   for (const [name, c] of Object.entries(cls)) {
     const prev = prevMeta[name] ?? {};
@@ -126,6 +128,8 @@ const activeRoutes = new Set(Object.keys(read(DATA('route_stops.json')).routes ?
       contractEnd: addYears(c.contractStartDate, c.contractTermYears) ?? prev.contractEnd ?? null,
       source: 'londonbusroutes.net',
     };
+    const since = unlisted[name.toUpperCase()]?.since;
+    if (since) routes[name].unlistedSince = since;   // only present while TfL omits the route
   }
   write(API('route-meta.json'), { generatedAt: now, source: 'londonbusroutes.net (garages.csv + details.htm)', count: Object.keys(routes).length, routes: sortKeys(routes) });
   console.log(`route-meta.json — ${Object.keys(routes).length} routes`);
