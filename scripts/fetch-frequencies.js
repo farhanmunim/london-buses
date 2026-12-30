@@ -23,7 +23,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadEnv } from './_lib/env.js';
 import { gracedRoutes } from './_lib/route-grace.js';
+import { keepLastKnown, tooThin } from './_lib/last-known-good.js';
 import { fetchWithTimeout, userAgentHeaders } from './_lib/http.js';
+
+const MIN_ROUTES = 500;   // TfL serves ~675 bus routes
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -280,11 +283,18 @@ async function main() {
   }
 
   const sorted = {};
-  // Routes TfL has stopped listing keep their previous band for a grace period (see _lib/route-grace.js).
+  // Keep yesterday's band for every route that should still be here: those TfL lists but returned no
+  // timetable for, and those in their grace period (see _lib/route-grace.js).
   {
     let prev = {};
     try { prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')) ?? {}; } catch { /* first run */ }
-    for (const id of Object.keys(gracedRoutes(ids))) if (!out[id] && prev[id]) out[id] = prev[id];
+    const { restored } = keepLastKnown(out, prev, [...ids, ...Object.keys(gracedRoutes(ids))]);
+    if (restored.length) console.warn(`  kept last-known-good frequency for ${restored.length} routes: ${restored.slice(0, 30).join(', ')}${restored.length > 30 ? '…' : ''}`);
+  }
+  // Validation gate: better to serve yesterday's file than a fragment of today's.
+  if (tooThin(Object.keys(out).length, MIN_ROUTES)) {
+    console.error(`Validation failed: ${Object.keys(out).length} routes with a frequency (need ≥${MIN_ROUTES}) — nothing written`);
+    process.exit(1);
   }
   for (const k of Object.keys(out).sort()) sorted[k] = out[k];
   fs.mkdirSync(DATA_DIR, { recursive: true });
