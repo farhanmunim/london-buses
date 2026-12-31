@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-30T10:54:57Z",
-  "route_count": 668,
+  "generated_at_utc": "2026-12-31T11:12:23Z",
+  "route_count": 673,
   "routes": {
     "1": {
       "service_types": [
@@ -1113,29 +1113,33 @@
       }
     },
     "76": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Waterloo",
-        "qualifier": "",
-        "full": "Waterloo"
+        "destination": "Waterloo, County Hall",
+        "qualifier": "Lower Marsh",
+        "full": "Waterloo, County Hall, Lower Marsh"
       },
       "inbound": {
         "destination": "Tottenham Hale",
-        "qualifier": "",
+        "qualifier": "Tottenham Hale Bus Station",
         "full": "Tottenham Hale"
       }
     },
     "77": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Waterloo",
-        "qualifier": "",
-        "full": "Waterloo"
-      },
-      "inbound": {
         "destination": "Tooting Station",
         "qualifier": "",
         "full": "Tooting Station"
+      },
+      "inbound": {
+        "destination": "Waterloo",
+        "qualifier": "Waterloo Station / Upper Taxi Road",
+        "full": "Waterloo"
       }
     },
     "78": {
@@ -1154,16 +1158,18 @@
       }
     },
     "79": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Alperton",
-        "qualifier": "",
-        "full": "Alperton"
+        "destination": "Edgware",
+        "qualifier": "Edgware Station",
+        "full": "Edgware"
       },
       "inbound": {
-        "destination": "Edgware",
-        "qualifier": "",
-        "full": "Edgware"
+        "destination": "Stonebridge Park",
+        "qualifier": "Stonebridge Park Station",
+        "full": "Stonebridge Park"
       }
     },
     "80": {
@@ -3117,41 +3123,47 @@
       }
     },
     "214": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Liverpool Street Station",
-        "qualifier": "",
-        "full": "Liverpool Street Station"
+        "destination": "Moorgate, Finsbury Square",
+        "qualifier": "Finsbury Square",
+        "full": "Moorgate, Finsbury Square"
       },
       "inbound": {
-        "destination": "Highgate",
-        "qualifier": "",
-        "full": "Highgate"
+        "destination": "Highgate Village",
+        "qualifier": "Highgate School",
+        "full": "Highgate Village, Highgate School"
       }
     },
     "215": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Walthamstow",
-        "qualifier": "",
-        "full": "Walthamstow"
+        "destination": "Walthamstow Central",
+        "qualifier": "Walthamstow Bus Station",
+        "full": "Walthamstow Central, Walthamstow Bus Station"
       },
       "inbound": {
-        "destination": "Lee Valley Campsite",
+        "destination": "Lee Valley Camp Site",
         "qualifier": "",
-        "full": "Lee Valley Campsite"
+        "full": "Lee Valley Camp Site"
       }
     },
     "216": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
         "destination": "Kingston",
-        "qualifier": "",
-        "full": "Kingston"
+        "qualifier": "Cromwell Road Bus Station",
+        "full": "Kingston, Cromwell Road Bus Station"
       },
       "inbound": {
         "destination": "Staines",
-        "qualifier": "",
+        "qualifier": "Staines Bus Station",
         "full": "Staines"
       }
     },
@@ -5200,53 +5212,59 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Harts Lane Estate",
-        "qualifier": "",
-        "full": "Harts Lane Estate"
+        "destination": "Barking, Harts Lane",
+        "qualifier": "Harts Lane Estate",
+        "full": "Barking, Harts Lane, Harts Lane Estate"
       },
       "inbound": {
-        "destination": "Wangey Road",
-        "qualifier": "",
-        "full": "Wangey Road"
+        "destination": "Chadwell Heath",
+        "qualifier": "Wangey Road",
+        "full": "Chadwell Heath, Wangey Road"
       }
     },
     "370": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Romford",
-        "qualifier": "",
-        "full": "Romford"
+        "destination": "Lakeside",
+        "qualifier": "Lakeside Bus Station",
+        "full": "Lakeside"
       },
       "inbound": {
-        "destination": "Lakeside",
-        "qualifier": "",
-        "full": "Lakeside"
+        "destination": "Romford, Mercury Gardens",
+        "qualifier": "Mercury Gardens",
+        "full": "Romford, Mercury Gardens"
       }
     },
     "371": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "North Sheen Manor Road Sainsbury's",
-        "qualifier": "",
-        "full": "North Sheen Manor Road Sainsbury's"
+        "destination": "Kingston",
+        "qualifier": "Kingston Hall Road",
+        "full": "Kingston"
       },
       "inbound": {
-        "destination": "Kingston",
-        "qualifier": "",
-        "full": "Kingston"
+        "destination": "Richmond, Manor Circus",
+        "qualifier": "Manor Road / Sainsbury's",
+        "full": "Richmond, Manor Circus, Manor Road / Sainsbury's"
       }
     },
     "372": {
-      "service_types": [],
+      "service_types": [
+        "Regular"
+      ],
       "outbound": {
-        "destination": "Hornchurch",
-        "qualifier": "",
-        "full": "Hornchurch"
+        "destination": "Lakeside",
+        "qualifier": "Lakeside Bus Station",
+        "full": "Lakeside"
       },
       "inbound": {
-        "destination": "Lakeside",
+        "destination": "Hornchurch, Town Centre",
         "qualifier": "",
-        "full": "Lakeside"
+        "full": "Hornchurch, Town Centre"
       }
     },
     "375": {
@@ -7339,6 +7357,21 @@
         "full": "Dagenham Park School, Ridgewell Close"
       }
     },
+    "688": {
+      "service_types": [
+        "Regular"
+      ],
+      "outbound": {
+        "destination": "Kingsbury, The Mall",
+        "qualifier": "Jewish Free School",
+        "full": "Kingsbury, The Mall, Jewish Free School"
+      },
+      "inbound": {
+        "destination": "Southgate",
+        "qualifier": "Southgate Station",
+        "full": "Southgate"
+      }
+    },
     "689": {
       "service_types": [
         "Regular"
@@ -7352,6 +7385,66 @@
         "destination": "West Croydon",
         "qualifier": "West Croydon Bus Station",
         "full": "West Croydon"
+      }
+    },
+    "690": {
+      "service_types": [
+        "Regular"
+      ],
+      "outbound": {
+        "destination": "Burntwood School",
+        "qualifier": "",
+        "full": "Burntwood School"
+      },
+      "inbound": {
+        "destination": "West Norwood",
+        "qualifier": "Norwood Bus Garage",
+        "full": "West Norwood, Norwood Bus Garage"
+      }
+    },
+    "695": {
+      "service_types": [
+        "Regular"
+      ],
+      "outbound": {
+        "destination": "Douay Martyrs School",
+        "qualifier": "Swakeleys Drive",
+        "full": "Douay Martyrs School, Swakeleys Drive"
+      },
+      "inbound": {
+        "destination": "West Drayton",
+        "qualifier": "Cherry Lane School",
+        "full": "West Drayton, Cherry Lane School"
+      }
+    },
+    "696": {
+      "service_types": [
+        "Regular"
+      ],
+      "outbound": {
+        "destination": "Bishop Ramsey School",
+        "qualifier": "Highgrove Pool & Fitness Centre",
+        "full": "Bishop Ramsey School, Highgrove Pool & Fitness Centre"
+      },
+      "inbound": {
+        "destination": "Hayes, Bourne Avenue",
+        "qualifier": "Conway Drive",
+        "full": "Hayes, Bourne Avenue, Conway Drive"
+      }
+    },
+    "697": {
+      "service_types": [
+        "Regular"
+      ],
+      "outbound": {
+        "destination": "Douay Martyrs School",
+        "qualifier": "Swakeleys Drive",
+        "full": "Douay Martyrs School, Swakeleys Drive"
+      },
+      "inbound": {
+        "destination": "Hayes End, Lansbury Drive",
+        "qualifier": "Balmoral Drive",
+        "full": "Hayes End, Lansbury Drive, Balmoral Drive"
       }
     },
     "698": {
