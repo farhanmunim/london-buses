@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T11:12:23Z",
+  "generated_at_utc": "2027-01-01T11:18:17Z",
   "route_count": 673,
   "routes": {
     "1": {
@@ -1308,18 +1308,16 @@
       }
     },
     "91": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
         "destination": "Trafalgar Square",
-        "qualifier": "Whitehall / Trafalgar Square",
+        "qualifier": "",
         "full": "Trafalgar Square"
       },
       "inbound": {
-        "destination": "Wood Green",
-        "qualifier": "Wood Green Station / River Park Road",
-        "full": "Wood Green"
+        "destination": "Wood Green Station",
+        "qualifier": "",
+        "full": "Wood Green Station"
       }
     },
     "92": {
@@ -5193,18 +5191,16 @@
       }
     },
     "367": {
-      "service_types": [
-        "Regular"
-      ],
+      "service_types": [],
       "outbound": {
-        "destination": "Bromley North",
-        "qualifier": "Bromley North Station",
-        "full": "Bromley North"
+        "destination": "Croydon",
+        "qualifier": "",
+        "full": "Croydon"
       },
       "inbound": {
-        "destination": "West Croydon",
-        "qualifier": "Delta Point / West Croydon Station",
-        "full": "West Croydon"
+        "destination": "Bromley",
+        "qualifier": "",
+        "full": "Bromley"
       }
     },
     "368": {
@@ -6667,14 +6663,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Welling Corner",
-        "qualifier": "Welling Library",
-        "full": "Welling Corner, Welling Library"
+        "destination": "Welling Library",
+        "qualifier": "",
+        "full": "Welling Library"
       },
       "inbound": {
-        "destination": "Grove Park",
-        "qualifier": "Grove Park Station",
-        "full": "Grove Park"
+        "destination": "Grove Park Station",
+        "qualifier": "",
+        "full": "Grove Park Station"
       }
     },
     "626": {
@@ -7037,14 +7033,14 @@
         "Regular"
       ],
       "outbound": {
-        "destination": "Woolwich",
-        "qualifier": "Beresford Sq / Woolwich Arsenal Stn",
-        "full": "Woolwich"
+        "destination": "Beresford Sq / Woolwich Arsenal Stn",
+        "qualifier": "",
+        "full": "Beresford Sq / Woolwich Arsenal Stn"
       },
       "inbound": {
-        "destination": "Crown Woods School",
-        "qualifier": "Bexley Road / Reinickendorf Avenue",
-        "full": "Crown Woods School, Bexley Road / Reinickendorf Avenue"
+        "destination": "Bexley Road / Reinickendorf Avenue",
+        "qualifier": "",
+        "full": "Bexley Road / Reinickendorf Avenue"
       }
     },
     "660": {
