@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T11:46:45.166Z",
-  "count": 75,
+  "generatedAt": "2027-01-02T11:03:40.144Z",
+  "count": 76,
   "garages": {
     "A": {
       "code": "A",
@@ -19,7 +19,7 @@
       "address": "287 High Road, Willesden, London, NW10 2JY",
       "lat": 51.548365,
       "lon": -0.238288,
-      "pvr": 101,
+      "pvr": 100,
       "capacity": 132
     },
     "AD": {
@@ -149,7 +149,7 @@
       "address": "Approach Road, Edgware, Middlesex, HA8 7AN",
       "lat": 51.611541,
       "lon": -0.273136,
-      "pvr": 87,
+      "pvr": 86,
       "capacity": 100
     },
     "BW": {
@@ -379,7 +379,7 @@
       "address": "Morden Wharf Road, Greenwich, London, SE10 0NU",
       "lat": 51.493448,
       "lon": 0.003631,
-      "pvr": 109,
+      "pvr": 103,
       "capacity": 150
     },
     "N": {
@@ -552,6 +552,16 @@
       "pvr": 15,
       "capacity": 100
     },
+    "SJ": {
+      "code": "SJ",
+      "name": "Swanley",
+      "operator": "GoBus",
+      "address": "Bus Garage, London Road, Swanley, BR8 8BY",
+      "lat": 51.392746,
+      "lon": 0.186198,
+      "pvr": 6,
+      "capacity": null
+    },
     "SM": {
       "code": "SM",
       "name": "Sydenham",
@@ -709,7 +719,7 @@
       "address": "Station Road, Harlesden, NW10 4XB",
       "lat": 51.533048,
       "lon": -0.247113,
-      "pvr": 93,
+      "pvr": 109,
       "capacity": 110
     },
     "WK": {
